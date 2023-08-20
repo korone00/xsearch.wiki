@@ -4,7 +4,7 @@
   ## 회원가입, 로그인, 로그아웃 (지윤, 문주)
   ### ✔️ TypeORM
   - 객체와 관계형 데이터베이스를 자동으로 연결하는 **TypeORM** 사용
-  - DB를 생성하는 **`config`** , Table을 자동 생성하는 **`User Entity`** 생성
+  - DB를 생성하는 **`Config`** , Table을 자동 생성하는 **`User Entity`** 생성
   - 구조
     - DB와 직접 연결되어 Entity에 대한 CRUD를 관리하는 **`UserRepository`**
     - **`Repository`** 로 실제 비즈니스 로직을 실현하는 **`UserService`와 `AuthService`**  
@@ -18,6 +18,7 @@
       > Passport provides a strategy called [passport-local](https://github.com/jaredhanson/passport-local) that implements a username/password authentication mechanism
     - `$ npm install --save @nestjs/jwt passport-jwt` <br/><br/>
       > The passport-jwt package is the Passport package that implements the JWT strategy and @types/passport-jwt provides the TypeScript type definitions.
+  - controller에서 `@UseGuards` 데코레이터로 어떤 strategy를 채택할 것인지 명시
   #### ✅ 회원가입
   - `findOne()` 에 입력받은 ID를 받아 DB내의 사용자 정보를 검색하여 중복 회원 가입 방지
   - `@types/bcrypt` 패키지로 입력받은 비밀번호 단방향 hashing
@@ -106,7 +107,9 @@
     </div>
     </details>
 
-#### ✅ 로그인
+  #### ✅ 로그인
+  - local-strategy로 login 함수 실행 전, Id와 Password 검증
+  - 
 
   
   ## DB (화랑)
