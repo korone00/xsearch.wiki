@@ -1,7 +1,7 @@
 # Frontend (정웅, 가은)
 
 # Backend
-  ## 회원가입, 로그인, 로그아웃 (지윤, 문주)
+  ## Auth Logic
   ### ✔️ TypeORM
   - 객체와 관계형 데이터베이스를 자동으로 연결하는 **TypeORM** 사용
   - DB를 생성하는 **`Config`** , Table을 자동 생성하는 **`User Entity`** 생성
@@ -9,18 +9,41 @@
     - DB와 직접 연결되어 Entity에 대한 CRUD를 관리하는 **`UserRepository`**
     - **`Repository`** 로 실제 비즈니스 로직을 실현하는 **`UserService`와 `AuthService`**  
     - API 호출 시 **`Service`** 의 메소드로 요청을 처리하는 **`AuthController`**
-  - 사용하려는 위치의 **`Module`** 에 class객체 등록
+  - 사용하려는 위치의 **`Module`** 에 각각의 객체들과 TypeOrmMoudle 등록을 통해 **의존성 주입**
 ### ✔️ Authentication using Passport
   - Node JS의 authentication library인 **Passport** 를 이용하여 인증 로직 구현
   - **`@nestjs/passport`** 모듈로 Nest JS application에서 Passport 라이브러리 사용 가능
   - Passport는 여러 strategy를 제공, 그 중 **Local-strategy** 와 **Jwt-Strategy** 이용 <br/>
     - `$ npm install --save @nestjs/passport passport passport-local` <br/><br/>
-      > Passport provides a strategy called [passport-local](https://github.com/jaredhanson/passport-local) that implements a username/password authentication mechanism
+      > Passport provides a strategy called [passport-local](https://github.com/jaredhanson/passport-local) that implements a **username/password** authentication mechanism
     - `$ npm install --save @nestjs/jwt passport-jwt` <br/><br/>
       > The passport-jwt package is the Passport package that implements the JWT strategy and @types/passport-jwt provides the TypeScript type definitions.
   - Passport는 인증 과정을 추상화하고, strategy를 내가 원하는대로 **customize** 하여 인증을 진행<br/>
      >  It abstracts the authentication process into a few basic steps that you customize based on the strategy you're implementing.
   - **guard** 를 사용하려는 위치에서 `@UseGuards()` 데코레이터로 어떤 strategy를 채택할 것인지 명시
+  - TypeORM과 마찬가지로 module에 각각의 객체와 PassportModule, JwtModule을 등록하여 **의존성 주입** <br>
+      <details><summary>auth.module.ts</summary>
+      <div>
+
+      ```typescript
+      @Module({
+      imports:[
+        PassportModule,
+        JwtModule.register({
+            secret:'secretKey',
+            signOptions:{expiresIn:'60s'},
+        })
+        ,
+        TypeOrmModule.forFeature([User]),
+       ],
+       controllers:[AuthController],
+       providers:[AuthService, LocalStrategy,JwtStrategy,UserRepository,UserService]
+       })
+      export class AuthModule{}
+      ```
+      </div>
+      </details>
+  
   - **Flow of Authentication** <br>
     ➡️ **`LocalAuthGuard`**(또는 **`JwtAuthGuard`**)의 **`canActivate`** 메소드 호출<br> ➡️ **`canActivate`** 는 **`LocalStrategy`** (또는 **`JwtStrategy`**)에서 인증 전략을 정의한 **`validate`** 함수를 실행  
       > `canActivate`를 정의하지 않아도 상위 클래스인 `AuthGuard`의 `canActivate` 자동 실행 <br> 
@@ -117,9 +140,95 @@
 
   #### ✅ 로그인
   - `@UseGuards(LocalAuthGuard)`➡️ login 함수 실행 전, local-strategy로 Id와 Password 유효성 검증
-  - flow of LocalAuthGuard <br>     
+  - Local Authentication의 구조
+    - `LocalAuthGuard`: `LocalStrategy` 실행
+    - `LocalStrategy`: 생성자에서 `request`에 담긴 id와 password를 `super`의 인자로 받고 `validate`를 실행
+    - `AuthService`: 실제 유효성 검사 로직 구현. Id의 존재여부, Id와 Password의 매칭 여부 검사
+  - `JwtService` 객체로 **JWT 발행**
+    - JWT를 발행할 위치인 `auth.module.ts` 에서 `secret key`의 값과 `expiresIn` 설정
+    - 정보 노출 최소화를 위해 user info 중 id와 role 만을 `payload`에 담음
+    - `JwtService`의 `sign()`는 `payload`의 값을 토대로 accessToken 발행 후 json 형식으로 반환
+  - 📑 **code**
+    <details><summary>local.strategy.ts</summary>
+    <div>
 
-  
+    ```typescript
+    export class LocalStrategy extends PassportStrategy(Strategy, 'local') {
+    constructor(private readonly authService: AuthService) {
+    super({
+      usernameField: 'id',
+      userpasswordField: 'password',
+     });
+    }
+    async validate(id: string, password: string): Promise<any> {
+        const user = await this.authService.validateUser(id, password); 
+        return user;
+      }
+    }
+    ```
+    </div>
+    </details>
+
+    <details><summary>auth.service.ts</summary>
+    <div>
+
+    ```typescript
+    async validateUser(id: string, password: string): Promise<any> {
+    const userFind = await this.userRepository.findUserById(id);
+    if (!userFind) {
+      return new ForbiddenException({
+        statusCode: HttpStatus.FORBIDDEN,
+        message: [`아이디가 존재하지 않습니다. 회원가입을 시작하세요!`],
+        error: 'Forbidden',
+      });
+    }
+    const matching = await bcrypt.compare(password, userFind.password);
+    if (matching) {
+      const { id } = userFind;
+      return id;
+    } else {
+      return new ForbiddenException({
+        statusCode: HttpStatus.FORBIDDEN,
+        message: [`아이디 또는 비밀번호가 일치하지 않습니다.`],
+        error: 'Forbidden',
+       });
+      }
+    }
+    async login(userId: string) {
+    const user = await this.userRepository.findUserById(userId);
+    console.log(user);
+    const payload = { id: user.id, role: user.role };
+    return {
+      accessToken: this.jwtService.sign(payload),
+      };
+    }
+    ```
+    </div>
+    </details>
+    <details><summary>auth.controller.ts</summary>
+    <div>
+
+    ```typescript
+    @UseGuards(LocalAuthGuard)
+    @Post('login')
+    async login(@Req() req, @Res() response: Response) {
+     if (req.user instanceof Error) response.send(req.user);
+     else {
+       const token = await this.authService.login(req.user);
+       response.send(token);
+     }
+    }
+    ```
+    </div>
+    </details>
+  - 📸 **What it looks like**
+    <details><summary>Image</summary>
+    <div>
+     <img width="1280" alt="login" src="https://github.com/korone00/xsearch/assets/101866554/6fe6ace1-50a8-454a-b136-30a3ac8de1da">
+    </div>
+    </details>
+
+
   ## DB (화랑)
   ## 이미지 업로드 (문주)
 
