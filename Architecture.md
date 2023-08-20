@@ -20,7 +20,7 @@
       > The passport-jwt package is the Passport package that implements the JWT strategy and @types/passport-jwt provides the TypeScript type definitions.
   #### ✅ 회원가입
   - `findOne()` 에 입력받은 ID를 받아 DB내의 사용자 정보를 검색하여 중복 회원 가입 방지
-  - `bcrypt` 패키지로 입력받은 비밀번호 단방향 hashing
+  - `@types/bcrypt` 패키지로 입력받은 비밀번호 단방향 hashing
   - `save()`로 User entity를 받아 DB에 저장
   - 📑 **code**
     <details>
@@ -98,6 +98,7 @@
     ```
     </div>
     </details>
+  #### ✅ 로그인
 
   
   ## DB (화랑)
