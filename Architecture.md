@@ -10,6 +10,14 @@
     - **`Repository`** 로 실제 비즈니스 로직을 실현하는 **`UserService`와 `AuthService`**  
     - API 호출 시 **`Service`** 의 메소드로 요청을 처리하는 **`AuthController`**
   - 사용하려는 위치의 **`Module`** 에 class객체 등록
+### ✔️ Authentication using Passport
+  - Node JS의 authentication library인 **Passport** 를 이용하여 인증 로직 구현
+  - **`@nestjs/passport`** 모듈로 Nest JS application에서 Passport 라이브러리 사용 가능
+  - Passport는 여러 strategy를 제공, 그 중 **Local-strategy** 와 **Jwt-Strategy** 이용 <br/><br/>
+    - `$ npm install --save @nestjs/passport passport passport-local` <br/><br/>
+      > Passport provides a strategy called [passport-local](https://github.com/jaredhanson/passport-local) that implements a username/password authentication mechanism
+    - `$ npm install --save @nestjs/jwt passport-jwt` <br/><br/>
+      > The passport-jwt package is the Passport package that implements the JWT strategy and @types/passport-jwt provides the TypeScript type definitions.
   #### ✅ 회원가입
   - `findOne()` 에 입력받은 ID를 받아 DB내의 사용자 정보를 검색하여 중복 회원 가입 방지
   - `bcrypt` 패키지로 입력받은 비밀번호 단방향 hashing
