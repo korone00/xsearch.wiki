@@ -148,6 +148,8 @@
     - `JwtModule` 에서 `secret key`의 값과 `expiresIn` 으로 토큰 값 등록
     - 정보 노출 최소화를 위해 user info 중 id와 role 만을 `payload`에 담음
     - `JwtService`의 `sign()`는 `payload`의 값을 토대로 accessToken 발행 후 json 형식으로 반환
+  - client side에서는 전달받은 JWT를 `local-session`에 저장하여 한번 더 암호화 진행 
+     ``` await locals.session.set({ jwt: body.accessToken});```
   - 📑 **code**
     <details><summary>local.strategy.ts</summary>
     <div>
@@ -228,6 +230,8 @@
     </div>
     </details>
   #### ✅ profile
+  - Client side에서는 `local-session`에 JWT가 존재할 경우, header 추가 후 request 전송 <br>
+      ```if (token) {requestHeaders.set('Authorization', 'Bearer ' + token);}```
   - `@UseGuards(JwtAuthGuard)` ➡️ profile 함수 실행 전, Jwt-strategy로 JWT 검증
   - Jwt Authentication의 구조
      - `JwtAuthGuard`: `JwtStrategy` 실행
