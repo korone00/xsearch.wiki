@@ -8,9 +8,7 @@
 # Image search(소현,민혁)
 
 ## Embedding
-## Deep Learning
-### ResNet 50
-## search
-### L2
+## ResNet 50
+## L2
 
 # Statistic(가은)
