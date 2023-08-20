@@ -98,7 +98,15 @@
     ```
     </div>
     </details>
-  #### ✅ 로그인
+  - 📸 **What it looks like**
+    <details>
+    <summary>Image</summary>
+    <div>
+     <img width="1280" alt="화면 캡처 2023-08-20 143150" src="https://github.com/korone00/xsearch/assets/101866554/3209b444-c274-47c3-999b-c65b193db2ac">
+    </div>
+    </details>
+
+#### ✅ 로그인
 
   
   ## DB (화랑)
