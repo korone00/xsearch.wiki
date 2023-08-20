@@ -231,9 +231,9 @@
   - `@UseGuards(JwtAuthGuard)` ➡️ profile 함수 실행 전, Jwt-strategy로 JWT 검증
   - Jwt Authentication의 구조
      - `JwtAuthGuard`: `JwtStrategy` 실행
-     - `JwtStrategy`: <br> 1. `request`에 담긴 JWT를 추출할 방법으로 `fromAuthHeaderAsBearerToken()`을 선택. <br> 2. 배포시 `expiration`은 고려대상이므로 false로 설정 <br> 3. JWT에 담긴 secret key를 검증할 `secret key` <br> **이 단계들을 거쳐 token을 검증**
+     - `JwtStrategy`: <br> 1. `request`에 담긴 JWT를 추출할 방법으로 `fromAuthHeaderAsBearerToken()`을 선택. <br> 2. 배포시 `expiration`은 고려대상이므로 false로 설정 <br> 3. JWT에 담긴 secret key를 검증할 `secret key`
      - `validate` 실행 <br>
-        > Passport와 passport-jwt 라이브러리는 JwtStrategy로 토큰을 추출 및 검증하고, 이미 검증된 payload를 validate에 전달하기 때문에 별도의 validate 로직을 구현할 필요가 없다
+        > Passport와 passport-jwt 라이브러리는 JwtStrategy의 세 단계로 토큰을 추출 및 검증하고, 이미 검증된 payload를 validate에 전달하기 때문에 별도의 validate 로직을 구현할 필요가 없다
      - request에 사용자 정보를 담아 반환
   - 📑 **code**
      <details><summary>jwt.strategy.ts</summary>
@@ -271,7 +271,13 @@
      ```
      </div>
      </details>
-
+  - 📸 **What it looks like**
+      <details><summary>Image</summary>
+      <div>
+       <img width="1280" alt="profile" src="https://github.com/korone00/xsearch/assets/101866554/62bb0327-9cf9-4a11-8a17-10800748d768">
+      </div>
+      </details>
+ 
 
   ## DB (화랑)
   ## 이미지 업로드 (문주)
