@@ -229,7 +229,7 @@
      <img width="1280" alt="login" src="https://github.com/korone00/xsearch/assets/101866554/6fe6ace1-50a8-454a-b136-30a3ac8de1da">
     </div>
     </details>
-  #### ✅ profile
+  #### ✅ 사용자 profile
   - Client side에서는 `local-session`에 JWT가 존재할 경우, header 추가 후 request 전송 <br>
       ```if (token) {requestHeaders.set('Authorization', 'Bearer ' + token);}```
   - `@UseGuards(JwtAuthGuard)` ➡️ profile 함수 실행 전, Jwt-strategy로 JWT 검증
@@ -281,7 +281,7 @@
        <img width="1280" alt="profile" src="https://github.com/korone00/xsearch/assets/101866554/62bb0327-9cf9-4a11-8a17-10800748d768">
       </div>
       </details>
- 
+  #### ✅ 사용자 목록
 
   ## DB (화랑)
   ## 이미지 업로드 (문주)
