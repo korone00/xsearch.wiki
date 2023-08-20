@@ -282,6 +282,84 @@
       </div>
       </details>
   #### ✅ 사용자 목록
+  - userlist API는 관리자 권한을 가진 사람만 접근 가능하므로 `@UseGuards(RoleGuard)`를 통해 role에 따른 접근 권한 구현
+  - Role Authentication의 구조
+     - `JwtAuthGuard` 실행 후 request에 user 정보 보유
+     - `Roles`: `SetMetadata`를 이용한 custom decorator로, metadata내에 `roles` 키가 존재하고 그 값이 `admin`인 경우에만 컨트롤러 실행
+     - `RoleGuard`: `canActivate`내의 `reflector` 메소드는 데코레이터로 저장한 메타데이터 내의 `role` 정보를 가져오고  user의 role 정보와 비교하여 `admin`이 맞는지 확인 후 `true` 또는 `false`의 결과를 반환
+  - Pagination
+    - `nestjs-paginate` 모듈의 라이브러리를 이용하여 pagination 구현
+    - 데이터 정렬 순서, 최대 데이터 표시량 등을 설정
+  - 📑 **code**
+      <details><summary>roles.ts</summary>
+      <div>
+
+       ```typescript
+       import {SetMetadata} from '@nestjs/common'
+       export const Roles=(...args:string[])=>SetMetadata('roles',args);
+       ```
+      </div>
+      </details>
+    <details><summary>role.guard.ts</summary>
+    <div>
+
+    ```typescript
+     export class RoleGuard implements CanActivate {
+     constructor(private readonly reflector: Reflector) {}
+     matchRoles(roles: string[], userRole: string) {
+     return roles.some((role) => role === userRole);
+     }
+     canActivate(context: ExecutionContext): boolean {
+     const roles = this.reflector.get<string[]>('roles', context.getHandler());
+      if (!roles) {
+      return true;
+     }
+     const request = context.switchToHttp().getRequest();
+     const user = request.user;
+
+     return this.matchRoles(roles, user.role);
+        }
+     }
+    ```
+    </div>
+    </details>
+    <details><summary>auth.service.ts</summary>
+    <div>
+
+    ```typescript
+     public findAll(query: PaginateQuery): Promise<Paginated<User>> {
+      return paginate(query, this.userRepository, {
+      sortableColumns: ['id', 'name'],
+         nullSort: 'last', 
+      defaultSortBy: [['id', 'ASC']],
+      searchableColumns: ['id', 'name', 'email'],
+      select: ['id', 'name', 'email', 'phone', 'role'],
+      filterableColumns: {}, 
+      maxLimit: 5,
+       });
+     }
+    ```
+    </div>
+    </details>
+    <details><summary>auth.controller.ts</summary>
+    <div>
+
+    ```typescript
+     @Roles('admin')
+     @UseGuards(JwtAuthGuard, RoleGuard)
+     @Get('users')
+     public findAll(@Paginate() query: PaginateQuery): Promise<Paginated<User>>{
+     return this.authService.findAll(query);
+     }
+    ```
+    </div>
+    </details>
+  - 📸 **What it looks like** 
+    <details><summary>Image</summary>
+    <div>
+    <img width="1280" alt="userlist" src="https://github.com/korone00/xsearch/assets/101866554/d5efa71a-fcbb-4e1a-b6b8-f8983843c09f">
+    </div>
+    </details>
 
   ## DB (화랑)
   ## 이미지 업로드 (문주)
