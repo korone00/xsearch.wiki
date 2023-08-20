@@ -145,7 +145,7 @@
     - `LocalStrategy`: 생성자에서 `request`에 담긴 id와 password를 `super`의 인자로 받고 `validate`를 실행
     - `AuthService`: 실제 유효성 검사 로직 구현. Id의 존재여부, Id와 Password의 매칭 여부 검사
   - `JwtService` 객체로 **JWT 발행**
-    - JWT를 발행할 위치인 `auth.module.ts` 에서 `secret key`의 값과 `expiresIn` 설정
+    - `JwtModule` 에서 `secret key`의 값과 `expiresIn` 으로 토큰 값 등록
     - 정보 노출 최소화를 위해 user info 중 id와 role 만을 `payload`에 담음
     - `JwtService`의 `sign()`는 `payload`의 값을 토대로 accessToken 발행 후 json 형식으로 반환
   - 📑 **code**
