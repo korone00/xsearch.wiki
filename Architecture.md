@@ -610,7 +610,7 @@ export class PerformanceMetrics {
 
 
 ## 🔎 search workflow
-![제목 없는 다이어그램 drawio](https://github.com/korone00/xsearch/assets/108120508/57394140-56c2-4fb9-9a5e-ff6ed0743e61))
+![제목 없는 다이어그램 drawio](https://github.com/korone00/xsearch/assets/108120508/57394140-56c2-4fb9-9a5e-ff6ed0743e61)
 ### ✅ Preprocess image
 - user에게서 query image를 받게 된다면, 우선 이 이미지에 대해 전처리 과정을 진행해야 된다.
 - 앞서 전체 데이터셋에서 진행한 과정과 동일하게 decoding, resizing 과정을 거쳐 ResNet 모델에 input shape과 동일한 image shape을 만든다.
