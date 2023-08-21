@@ -5,7 +5,7 @@ Navigation Bar / Main Banner
 + "Get started" 버튼 혹은 "Login" 버튼을 클릭 시, '/login' 경로로 이동
 + 개발에 사용된 기술들을 설명, 공식 웹사이트로의 링크를 통해 추가 정보 확인 가능
 
-#### 💻 code
+##### 💻 code
 <details>
 <summary>routes/+page.svelte</summary>
 
@@ -13,7 +13,7 @@ Navigation Bar / Main Banner
 
 </details> 
 
-#### 📸 What it looks like
+##### 📸 What it looks like
 
 <details>
 <summary>image</summary>
@@ -28,7 +28,7 @@ Navigation Bar / Main Banner
 + 로그인 성공시, 세션 변수에 JWT(액세스 토큰)를 설정, 로그인 사용자를 인증된 상태로 유지
 + 로그인 후 /home 페이지로 리다이렉트, 사용자를 메인 페이지로 이동
 
-#### 💻 code
+##### 💻 code
 <details>
 <summary> routes/(auth)/login/+page.server.ts </summary>    
 
@@ -80,7 +80,7 @@ export const actions: Actions = {
 
 </details>
 
-#### 📷 What it looks like
+##### 📷 What it looks like
 <details>
 <summary>image</summary>
 
