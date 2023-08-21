@@ -227,11 +227,7 @@
       </div>
       </details>
   #### ✅ 사용자 목록
-  - userlist API는 관리자 권한을 가진 사람만 접근 가능하므로 `@UseGuards(RoleGuard)`를 통해 role에 따른 접근 권한 구현
-  - Role Authentication의 구조
-     - `JwtAuthGuard` 실행 후 request에 user 정보 보유
-     - `Roles`: `SetMetadata`를 이용한 custom decorator로, metadata내에 `roles` 키가 존재하고 그 값이 `admin`인 경우에만 컨트롤러 실행
-     - `RoleGuard`: `canActivate`내의 `reflector` 메소드는 데코레이터로 저장한 메타데이터 내의 `role` 정보를 가져오고  user의 role 정보와 비교하여 `admin`이 맞는지 확인 후 `true` 또는 `false`의 결과를 반환
+  - userlist API는 관리자 권한을 가진 사람만 접근 가능하므로 `RoleGuard`를 통해 role에 따른 접근 권한 구현
   - Pagination
     - `nestjs-paginate` 모듈의 라이브러리를 이용하여 pagination 구현
     - 데이터 정렬 순서, 최대 데이터 표시량 등을 설정
