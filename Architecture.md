@@ -325,15 +325,23 @@
   ## 이미지 업로드 (문주)
 
 # Engine 
-  ## 📚 Load the dataset
+##Dataset
+  ### 📚 Load the dataset
 - 인공지능 모델 학습을 위한 dataset 설정을 한다.
 - 100개의 랜덤 카테고리 별 10장의 사진 총 1000장의 사진을 데이터셋으로 사용하였다.
-
-## 🔧 Embedding pipeline
+ 
+### 🔧 Embedding pipeline
 - 지정된 이미지를 인공지능 모델로 학습하기 위해서 Vectorize 작업을 시행한다.
 - Vector화 된 정보를 ResNet 50 모델을 활용하여 Feature Extraction을 진행한다.
 - Preprocessing이 완료된 데이터를 벡터 데이터베이스에 저장한다.
 
-## 🔎 Search pipeline
+## 🔎 search workflow
+![search_workflow](https://github.com/korone00/xsearch/assets/108120508/8e4ac1ae-22e5-45c9-a5b1-1499aa8ec83a)
+### Preprocess image
+### Extract image feature vector through ResNet50
+### Caculate similarity between images
+
+
+###  Search pipeline
 - 사용자가 입력한 사진에 대해 임베딩 작업을 거친다.
 - 벡터 DB에 저장된 데이터를 기반으로 임베딩된 벡터와 유사한 벡터를 [L2](https://github.com/korone00/xsearch/wiki/Technology#l2) 방식으로 검색한다.
