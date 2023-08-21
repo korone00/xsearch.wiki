@@ -87,7 +87,8 @@ export const actions: Actions = {
 - 📑 **code**
     <details><summary>+page.svelte</summary>
     <div>
-```<script lang="ts">
+ ```typescript 
+<script lang="ts">
 	import { onMount } from 'svelte';
 	import { Tabs, TabItem } from 'flowbite-svelte';
 	import { chart } from 'svelte-apexcharts';
@@ -649,8 +650,8 @@ export const actions: Actions = {
 	.flex-wrap {
 		display: flex;
 		flex-wrap: wrap;
-	}
-</style>```
+	}```
+</style>
     </div>
     </details>
 
