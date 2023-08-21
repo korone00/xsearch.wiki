@@ -76,12 +76,13 @@ export const actions: Actions = {
 <https://github.com/korone00/xsearch/blob/main/frontend/src/routes/(auth)/login/%2Bpage.svelte>
 
 </details>
+
 + #### 📷 What it looks like
 <details>
 <summary>image</summary>
-
+<div>
 ![xsearch_login](https://github.com/korone00/xsearch/assets/122510627/56142b50-c1ab-4a3d-a4e0-6a735d683705)
-
+</div>
 </details>
 
 # Backend
