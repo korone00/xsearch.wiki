@@ -36,7 +36,7 @@
       </div>
       </details>
   
-  ### Flow of Authentication
+  ### ✅ Flow of Authentication
 ➡️ **`LocalAuthGuard`**(또는 **`JwtAuthGuard`**)의 **`canActivate`** 메소드 호출<br> ➡️ **`canActivate`** 는 **`LocalStrategy`** (또는 **`JwtStrategy`**)에서 인증 전략을 정의한 **`validate`** 함수를 실행  
 > `canActivate`를 정의하지 않아도 상위 클래스인 `AuthGuard`의 `canActivate` 자동 실행 <br> 
 
@@ -44,7 +44,21 @@
 ➡️ 인증이 거부되지 않은 경우, 라우트 활성화 <br> 
 
 <img src="https://github.com/korone00/xsearch/assets/101866554/31cb31cd-b849-4430-891d-b9f04e969ac2" width="890">
-    
+ 
+ ### ✅ Type of Authentication
+
+💟 **Local Auth**
+- `@UseGuards(LocalAuthGuard)`➡️ login 함수 실행 전, local-strategy로 Id와 Password 유효성 검증
+- Local Authentication의 구조
+    - `LocalAuthGuard`: `AuthGuard`의 `canActivate`는 `LocalStrategy`를 호출
+      > As the authenticate middleware for that route is configured to handle the local strategy, passport will invoke our implementation of the local strategy.
+
+    - `LocalStrategy`: `LocalStrategy` 모듈은 Id와 Password 기반 인증 전략으로 생성자는 `request`에 담긴 id와 password를 `super`의 인자로 받고 `validate`를 실행. `validate`내에서 `AuthService`의 `valdiate` 호출
+    - `AuthService`: <u>실제 유효성 검사 로직 구현</u>. DB에 Id 정보를 넘기고 사용자 정보를 받아와 Id의 존재여부, Id와 Password의 매칭 여부 검사
+- `JwtService` 객체로 **JWT 발행**
+    - `JwtModule` 에서 `secret key`의 값과 `expiresIn` 으로 토큰 값 등록
+    - 정보 노출 최소화를 위해 user info 중 id와 role 만을 `payload`객체에 포함
+    - `JwtService`의 `sign()`은 `payload`의 값을 토대로 accessToken 발행 후 json 형식으로 반환
 
 # Minio Storage(화랑)
 
