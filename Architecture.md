@@ -6,7 +6,6 @@ Navigation Bar / Main Banner
 + 개발에 사용된 기술들을 설명, 공식 웹사이트로의 링크를 통해 추가 정보 확인 가능
 
 #### 💻 code
-
 <details>
 <summary>routes/+page.svelte</summary>
 
@@ -18,7 +17,7 @@ Navigation Bar / Main Banner
 
 <details>
 <summary>image</summary>
-![image](https://github.com/parkjungwoong34/old/assets/122510627/57c17941-b255-40a1-be7b-b21b95cac16f)
+![](https://github.com/korone00/xsearch/assets/122510627/df16d976-9042-4c51-b39e-bb0c0bbc2e39)
 
 </details> 
 
