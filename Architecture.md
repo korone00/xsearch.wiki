@@ -17,7 +17,7 @@ Navigation Bar / Main Banner
 #### 📸 What it looks like
 
 <details>
-<summary>Landingpage</summary>
+<summary>image</summary>
 ![image](https://github.com/parkjungwoong34/old/assets/122510627/57c17941-b255-40a1-be7b-b21b95cac16f)
 
 </details> 
@@ -80,7 +80,7 @@ export const actions: Actions = {
 
 </details>
 
-#### 📷 View
+#### 📷 What it looks like
 <details>
 <summary>image</summary>
 ![image](https://github.com/korone00/xsearch/assets/122510627/df600ec2-6c15-4015-b2b0-8de67fe142b2)
