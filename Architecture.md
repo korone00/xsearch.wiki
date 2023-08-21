@@ -67,7 +67,7 @@ export const actions: Actions = {
 </details>
 
 <details>
-<summary>routes/(auth)/login/+page.svelte.ts</summary>
+<summary>routes/(auth)/login/+page.svelte</summary>
 
 <https://github.com/korone00/xsearch/blob/main/frontend/src/routes/(auth)/login/%2Bpage.svelte>
 
