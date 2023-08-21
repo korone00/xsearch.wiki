@@ -129,7 +129,7 @@ export const actions: Actions = {
 - 방문자 수: postgresDB에 저장된 방문자 수 데이터를 불러와 Area Chart와 표 형식으로 구현.
 - 사용자 유입 경로: 웹사이트로의 사용자 유입 경로와 각 경로마다의 유입 수를 파이 차트와 표 형식으로 구현.
 - 가입자 수: postgresDB에 저장된 가입자 수 데이터를 불러와 Area Chart 형식으로 구현.
-- 사용자 검색 기록: 백엔드 **`auth module`**을 통해 로그인한 유저의 정보를 확인 후 DB에 저장된 JSON파일을 파싱하여 사용자가 검색한 정보와 timestamp값을 표 형식으로 구현.
+- 사용자 검색 기록: 백엔드 **`auth module`** 을 통해 로그인한 유저의 정보를 확인 후 DB에 저장된 JSON파일을 파싱하여 사용자가 검색한 정보와 timestamp값을 표 형식으로 구현.
 
 - 📑 **code**
 
