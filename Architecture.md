@@ -18,6 +18,7 @@ Navigation Bar / Main Banner
 <details>
 <summary>image</summary>
 
+![xsearch_login](https://github.com/korone00/xsearch/assets/122510627/56142b50-c1ab-4a3d-a4e0-6a735d683705)
 
 </details> 
 
