@@ -1,4 +1,4 @@
-# Frontend (정웅, 가은)
+# Frontend
 
 ### ✅ 랜딩페이지
 + "Get started" 버튼 혹은 "Login" 버튼을 클릭 시, '/login' 경로로 이동
