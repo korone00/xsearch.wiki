@@ -336,10 +336,10 @@
 - Preprocessing이 완료된 데이터를 벡터 데이터베이스에 저장한다.
 
 ## 🔎 search workflow
-![search_workflow](https://github.com/korone00/xsearch/assets/108120508/8e4ac1ae-22e5-45c9-a5b1-1499aa8ec83a)
-### Preprocess image
-### Extract image feature vector through ResNet50
-### Caculate similarity between images
+![SEARCHWORKFLOW](https://github.com/korone00/xsearch/assets/108120508/43160a05-e8d7-41a2-b309-4d215ee53db6)
+### ✅Preprocess image
+### ✅Extract image feature vector through ResNet50
+### ✅Caculate similarity between images
 
 
 ###  Search pipeline
