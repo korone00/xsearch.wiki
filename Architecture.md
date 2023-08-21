@@ -174,13 +174,9 @@ export const actions: Actions = {
     ```
     </div>
     </details>
-  - 📸 **What it looks like**
-    <details>
-    <summary>Image</summary>
-    <div>
+
     <img width="593" alt="register_result" src="https://github.com/korone00/xsearch/assets/101866554/a1af71b0-b76b-4b2b-9aba-c31cf30366dc">
-    </div>
-    </details>
+
 
   #### ✅ 로그인
   - login 함수 실행 전, `LocalAuthGuard`로 Id와 Password의 **유효성 검증**
@@ -300,12 +296,9 @@ export const actions: Actions = {
      ```
      </div>
      </details>
-  - 📸 **What it looks like**
-      <details><summary>Image</summary>
-      <div>
-      <img width="584" alt="profile_result" src="https://github.com/korone00/xsearch/assets/101866554/4905c6d4-52e0-4076-8e1c-6df2c221d3a6">
-      </div>
-      </details>
+
+     <img width="584" alt="profile_result" src="https://github.com/korone00/xsearch/assets/101866554/4905c6d4-52e0-4076-8e1c-6df2c221d3a6">
+
   #### ✅ 사용자 목록
   - userlist API는 관리자 권한을 가진 사람만 접근 가능하므로 `RoleGuard`를 통해 role에 따른 접근 권한 구현
   - Pagination
@@ -375,12 +368,9 @@ export const actions: Actions = {
     ```
     </div>
     </details>
-  - 📸 **What it looks like** 
-    <details><summary>Image</summary>
-    <div>    
+
     <img width="581" alt="userlist_result" src="https://github.com/korone00/xsearch/assets/101866554/1645fce7-7adc-407f-ac2f-c665e28fadb3">
-    </div>
-    </details>
+
 
 ## <img src="https://www.postgresql.org/media/img/about/press/elephant.png" width="20"> Postgresql 테이블:
 
@@ -389,11 +379,8 @@ export const actions: Actions = {
 
 - 📸 **Relational database for xsearch project**
   
-    <details><summary>이미지 보기</summary>
-    <div>
-        <img width="1280" alt="Relational_DB" src="https://github.com/korone00/xsearch/blob/main/readmeimgs/Relational%20database.png">
-    </div>
-    </details>
+<img width="1280" alt="Relational_DB" src="https://github.com/korone00/xsearch/blob/main/readmeimgs/Relational%20database.png">
+
 
 ### 📄 `user.entity.ts`
 
