@@ -114,6 +114,13 @@ export const actions: Actions = {
 
 </details>
 
+<details>
+<summary>routes/(app)/search/+page.svelte</summary>
+
+<https://github.com/korone00/xsearch/blob/main/frontend/src/routes/(app)/search/%2Bpage.svelte>
+
+</details>
+
 ![image](https://github.com/korone00/xsearch/assets/122510627/cd5f1e14-7c4f-4bc7-9556-0cd63fa7c20a)
 
 ### ✅ 통계
