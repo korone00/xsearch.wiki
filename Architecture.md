@@ -329,7 +329,7 @@
 - Preprocessing이 완료된 데이터를 벡터 데이터베이스에 저장한다.
 
 ## 🔎 search workflow
-![SEARCHWORKFLOW](https://github.com/korone00/xsearch/assets/108120508/43160a05-e8d7-41a2-b309-4d215ee53db6)
+![제목 없는 다이어그램 drawio](https://github.com/korone00/xsearch/assets/108120508/57394140-56c2-4fb9-9a5e-ff6ed0743e61))
 ### ✅Preprocess image
 ### ✅Extract image feature vector through ResNet50
 ### ✅Caculate similarity between images
