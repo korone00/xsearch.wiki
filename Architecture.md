@@ -89,7 +89,7 @@ export const actions: Actions = {
 
 (화면 사진)
 
-#### ✅ 설정
+### ✅ 설정
 
 
 
