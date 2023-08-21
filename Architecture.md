@@ -302,7 +302,8 @@
     </div>
     </details>
 
-## Postgresql 테이블:
+## <img src="https://www.postgresql.org/media/img/about/press/elephant.png" width="20"> Postgresql 테이블:
+
 
 위 이미지 파일을 참고하시면 이해하기 좋습니다.
 
