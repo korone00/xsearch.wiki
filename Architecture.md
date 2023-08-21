@@ -310,7 +310,7 @@
   
     <details><summary>이미지 보기</summary>
     <div>
-        <img width="1280" alt="user_entity" src="https://github.com/korone00/xsearch/tree/main/Relational database.png">
+        <img width="1280" alt="user_entity" src="https://github.com/korone00/xsearch/blob/main/readmeimgs/Relational%20database.png">
     </div>
     </details>
 
