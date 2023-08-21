@@ -94,7 +94,7 @@
     <details>
     <summary>Image</summary>
     <div>
-     <img width="1280" alt="화면 캡처 2023-08-20 143150" src="https://github.com/korone00/xsearch/assets/101866554/3209b444-c274-47c3-999b-c65b193db2ac">
+    <img width="593" alt="register_result" src="https://github.com/korone00/xsearch/assets/101866554/a1af71b0-b76b-4b2b-9aba-c31cf30366dc">
     </div>
     </details>
 
@@ -176,12 +176,6 @@
     ```
     </div>
     </details>
-  - 📸 **What it looks like**
-    <details><summary>Image</summary>
-    <div>
-     <img width="1280" alt="login" src="https://github.com/korone00/xsearch/assets/101866554/6fe6ace1-50a8-454a-b136-30a3ac8de1da">
-    </div>
-    </details>
   #### ✅ 사용자 profile
   - Client side에서는 API 호출 전, request header에 JWT 토큰 추가
   - profile 함수 실행 전, `JwtAuthGuard`로 request로 전달 받은 **JWT 유효성 검증**
@@ -225,7 +219,7 @@
   - 📸 **What it looks like**
       <details><summary>Image</summary>
       <div>
-       <img width="1280" alt="profile" src="https://github.com/korone00/xsearch/assets/101866554/62bb0327-9cf9-4a11-8a17-10800748d768">
+      <img width="584" alt="profile_result" src="https://github.com/korone00/xsearch/assets/101866554/4905c6d4-52e0-4076-8e1c-6df2c221d3a6">
       </div>
       </details>
   #### ✅ 사용자 목록
@@ -303,8 +297,8 @@
     </details>
   - 📸 **What it looks like** 
     <details><summary>Image</summary>
-    <div>
-    <img width="1280" alt="userlist" src="https://github.com/korone00/xsearch/assets/101866554/d5efa71a-fcbb-4e1a-b6b8-f8983843c09f">
+    <div>    
+    <img width="581" alt="userlist_result" src="https://github.com/korone00/xsearch/assets/101866554/1645fce7-7adc-407f-ac2f-c665e28fadb3">
     </div>
     </details>
 
