@@ -183,9 +183,8 @@
     </div>
     </details>
   #### ✅ 사용자 profile
-  - Client side에서는 `local-session`에 JWT가 존재할 경우, header 추가 후 request 전송 <br>
-      ```if (token) {requestHeaders.set('Authorization', 'Bearer ' + token);}```
-  - profile 함수 실행 전, `JwtAuthGuard`로 **JWT 유효성 검증**
+  - Client side에서는 API 호출 전, request header에 JWT 토큰 추가
+  - profile 함수 실행 전, `JwtAuthGuard`로 request로 전달 받은 **JWT 유효성 검증**
   - JWT 검증 성공 시, request에 사용자 정보를 담아 반환
   - 📑 **code**
      <details><summary>jwt.strategy.ts</summary>
