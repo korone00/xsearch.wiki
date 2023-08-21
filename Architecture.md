@@ -18,7 +18,7 @@ Navigation Bar / Main Banner
 <details>
 <summary>image</summary>
 
-![xsearch_login](https://github.com/korone00/xsearch/assets/122510627/56142b50-c1ab-4a3d-a4e0-6a735d683705)
+![image](https://github.com/korone00/xsearch/assets/122510627/5e178425-7a74-4b29-8536-718813d5245f)
 
 </details> 
 
@@ -83,7 +83,8 @@ export const actions: Actions = {
 #### 📷 What it looks like
 <details>
 <summary>image</summary>
-![image](https://github.com/korone00/xsearch/assets/122510627/df600ec2-6c15-4015-b2b0-8de67fe142b2)
+
+![xsearch_login](https://github.com/korone00/xsearch/assets/122510627/56142b50-c1ab-4a3d-a4e0-6a735d683705)
 
 </details>
 
