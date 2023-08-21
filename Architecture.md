@@ -3,14 +3,16 @@
 ### ✅ 랜딩페이지
 + "Get started" 버튼 혹은 "Login" 버튼을 클릭 시, '/login' 경로로 이동
 + 개발에 사용된 기술들을 설명, 공식 웹사이트로의 링크를 통해 추가 정보 확인 가능
+
 + #### 💻 code
 
 <details>
 <summary>routes/+page.svelte</summary>
-
+<div>
 <https://github.com/korone00/xsearch/blob/main/frontend/src/routes/%2Bpage.svelte>
-
+</div>
 </details> 
+
 + #### 📸 What it looks like
 
 <details>
@@ -25,6 +27,7 @@
 + api.post()함수로 인증을 위한 POST 요청,auth/login 엔드포인트로 id와 password를 보내고, 응답 대기
 + 로그인 성공시, 세션 변수에 JWT(액세스 토큰)를 설정, 로그인 사용자를 인증된 상태로 유지
 + 로그인 후 /home 페이지로 리다이렉트, 사용자를 메인 페이지로 이동
+
 + #### 💻 code
 <details>
 <summary> routes/(auth)/login/+page.server.ts </summary>    
