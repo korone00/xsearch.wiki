@@ -99,9 +99,9 @@
     </details>
 
   #### ✅ 로그인
-  - login 함수 실행 전, `LocalAuthGuard`로 Id와 Password 유효성 검증
+  - login 함수 실행 전, `LocalAuthGuard`로 Id와 Password의 **유효성 검증**
   - 유효성 검사 성공 시, `JwtService` 객체로 Id와 role 정보를 포함한 **JWT 발행**
-  - client side에서는 전달받은 JWT를 `local-session`에 저장하여 한번 더 암호화 진행 
+  - client side에서는 전달받은 JWT를 `local-session`에 저장하여 한번 더 암호화 진행 <br>
      ``` await locals.session.set({ jwt: body.accessToken});```
   - 📑 **code**
     <details><summary>local.strategy.ts</summary>
