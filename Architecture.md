@@ -9,7 +9,7 @@
     - DB와 직접 연결되어 Entity에 대한 CRUD를 관리하는 **`UserRepository`**
     - **`Repository`** 로 실제 비즈니스 로직을 실현하는 **`UserService`와 `AuthService`**  
     - API 호출 시 **`Service`** 의 메소드로 요청을 처리하는 **`AuthController`**
-  - 사용하려는 위치의 **`Module`** 에 각각의 객체들과 TypeOrmMoudle 등록을 통해 **의존성 주입**
+  - 사용하려는 위치의 **`Module`** 에 각각의 객체들과 `TypeOrmMoudle` 등록을 통해 **의존성 주입**
   #### ✅ 회원가입
   - `findOne()` 에 입력받은 ID를 받아 DB내의 사용자 정보를 검색하여 중복 회원 가입 방지
   - `@types/bcrypt` 패키지로 입력받은 비밀번호 단방향 hashing
@@ -185,13 +185,8 @@
   #### ✅ 사용자 profile
   - Client side에서는 `local-session`에 JWT가 존재할 경우, header 추가 후 request 전송 <br>
       ```if (token) {requestHeaders.set('Authorization', 'Bearer ' + token);}```
-  - `@UseGuards(JwtAuthGuard)` ➡️ profile 함수 실행 전, Jwt-strategy로 JWT 검증
-  - Jwt Authentication의 구조
-     - `JwtAuthGuard`: `JwtStrategy` 실행
-     - `JwtStrategy`: <br> 1. `request`에 담긴 JWT를 추출할 방법으로 `fromAuthHeaderAsBearerToken()`을 선택. <br> 2. 배포시 `expiration`은 고려대상이므로 false로 설정 <br> 3. JWT에 담긴 secret key를 검증할 `secret key`
-     - `validate` 실행 <br>
-        > Passport와 passport-jwt 라이브러리는 JwtStrategy의 세 단계로 토큰을 추출 및 검증하고, 이미 검증된 payload를 validate에 전달하기 때문에 별도의 validate 로직을 구현할 필요가 없다
-     - request에 사용자 정보를 담아 반환
+  - profile 함수 실행 전, `JwtAuthGuard`로 **JWT 유효성 검증**
+  - JWT 검증 성공 시, request에 사용자 정보를 담아 반환
   - 📑 **code**
      <details><summary>jwt.strategy.ts</summary>
      <div>
