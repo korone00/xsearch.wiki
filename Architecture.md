@@ -10,6 +10,10 @@
     - **`Repository`** 로 실제 비즈니스 로직을 실현하는 **`UserService`와 `AuthService`**  
     - API 호출 시 **`Service`** 의 메소드로 요청을 처리하는 **`AuthController`**
   - 사용하려는 위치의 **`Module`** 에 각각의 객체들과 `TypeOrmMoudle` 등록을 통해 **의존성 주입**
+  ### Passport authentication
+  - Node JS의 **Passport** 라이브러리를 사용하여 API 호출 시, Passport는 PassportStrategy를 통해 유효성 검증을 진행
+  - **`LocalAuthGuard`** 는 로그인 API, **`JwtAuthGuard`** 는 사용자 profile, 사용자 목록, 사용자 정보 수정 API 등, **`RoleAuthGuard`** 는 사용자 탈퇴, 사용자 목록 API에서 사용
+
   #### ✅ 회원가입
   - `findOne()` 에 입력받은 ID를 받아 DB내의 사용자 정보를 검색하여 중복 회원 가입 방지
   - `@types/bcrypt` 패키지로 입력받은 비밀번호 단방향 hashing
