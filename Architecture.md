@@ -82,7 +82,7 @@ export const actions: Actions = {
 + post 함수를 사용하여 'image/covers' 엔드포인트에 formData와 locals.session 데이터를 전달
 + 정상적인 응답 데이터가 있을 경우, 해당 데이터를 { urls: imageUrls } 형태로 클라이언트에게 반환
 
-#### 💻 code
++ #### 💻 code
 <details>
 <summary> routes/login/+page.server.ts </summary>    
 
