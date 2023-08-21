@@ -612,12 +612,22 @@ export class PerformanceMetrics {
 ## 🔎 search workflow
 ![제목 없는 다이어그램 drawio](https://github.com/korone00/xsearch/assets/108120508/57394140-56c2-4fb9-9a5e-ff6ed0743e61))
 ### ✅ Preprocess image
-- 
+- user에게서 query image를 받게 된다면, 우선 이 이미지에 대해 전처리 과정을 진행해야 된다.
+- 앞서 전체 데이터셋에서 진행한 과정과 동일하게 decoding, resizing 과정을 거쳐 ResNet 모델에 input shape과 동일한 image shape을 만든다.
+
 ### ✅ Extract image feature vector through ResNet50
+- ResNet50을 이용하여 이미지의 특징을 담고 있는 이미지 벡터를 추출한다.
+- 각 이미지는 224 x 224 x 3, 150,528 개의 픽셀 값을 가지고 있었지만, 50개의 layer로 구성되어 있는 ResNet50을 거치게 되면 최종 output node 개수인 1024개의 image feature vector를 얻게 된다.
+
 ### ✅ Caculate similarity between images
+- query image에 대한 feature vector는 milvusdb에 저장되어 있는 데이터셋의 feature vector 간의 거리를 구하는 과정을 통해 유사도 검색을 진행한다.
+- 1 : n 구조로 하나의 query image는 모든 데이터셋의 feature vector와의 거리 계산을 거치게 되며, 특정 숫자로 설정한 수 ( 5 ) 만큼 거리가 가장 가까운 이미지 벡터에 대한 이미지 id를 반환한다.
+- 거리를 구하는 공식은 Euclidean 거리 공식을 사용한다.
+![image](https://github.com/korone00/xsearch/assets/108120508/c2e38d24-326e-456a-8b54-1d39644e8156)
+- 각 이미지당 1024차원으로 되어있는 벡터 간의 거리를 위의 공식을 사용하여 계산한다.
+- 계산 결과가 0에 가까울수록 거리가 가깝다고 판단한다.
 
 
-###  Search pipeline
-- 사용자가 입력한 사진에 대해 임베딩 작업을 거친다.
+## 📄 code architecture
 - 벡터 DB에 저장된 데이터를 기반으로 임베딩된 벡터와 유사한 벡터를 [L2](https://github.com/korone00/xsearch/wiki/Technology#l2) 방식으로 검색한다.
 
