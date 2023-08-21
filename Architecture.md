@@ -76,6 +76,46 @@ export const actions: Actions = {
 
 ![login](https://github.com/korone00/xsearch/assets/132381239/2b37742e-1053-464a-8e8a-f3b1eff7ecf2)
 
+### ✅ 검색
+
++ 클라이언트로부터 전송된 데이터를 formData 객체로 변환하여 저장, formData를 통해 file upload 데이터 활용
++ post 함수를 사용하여 'image/covers' 엔드포인트에 formData와 locals.session 데이터를 전달
++ 정상적인 응답 데이터가 있을 경우, 해당 데이터를 { urls: imageUrls } 형태로 클라이언트에게 반환
+
+#### 💻 code
+<details>
+<summary> routes/login/+page.server.ts </summary>    
+
+```javascript
+const logger = new Logger({ name: 'search' });
+
+export const actions: Actions = {
+	search: async ({ request, locals }) => {
+		console.log('actions post called');
+
+		const formData = await request.formData();
+		const file = formData.get('file') as Blob;
+		console.log('get formdata');
+
+		const imageUrls = await post('image/covers', formData, locals.session).catch((error: any) => {
+			logger.error('search catch error:', error);
+			return fail(error.statusCode, { error: error.toString() });
+		});
+		console.log('imageUrls:', imageUrls);
+		if (imageUrls.error) {
+			logger.error(`search error:`, imageUrls.message);
+			return fail(400, { error: imageUrls.message });
+		}
+		return { urls: imageUrls };
+	}
+};
+
+```
+
+</details>
+
+![image](https://github.com/korone00/xsearch/assets/122510627/cd5f1e14-7c4f-4bc7-9556-0cd63fa7c20a)
+
 ### ✅ 통계
 
 - /statistics 페이지로 웹서비스 주간 방문자수, 사용자 유입 경로, 새로 추가된 데이터수, 가입자수, 사용자 검색기록 등을 나타내었다.
