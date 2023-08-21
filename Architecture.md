@@ -7,6 +7,7 @@
 
 <details>
 <summary>routes/+page.svelte</summary>
+
 <https://github.com/korone00/xsearch/blob/main/frontend/src/routes/%2Bpage.svelte>
 
 </details> 
