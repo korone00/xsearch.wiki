@@ -580,23 +580,43 @@ export class PerformanceMetrics {
   ## 이미지 업로드 (문주)
 
 # Engine 
-## Dataset
-  ### 📚 Load the dataset
-- 인공지능 모델 학습을 위한 dataset 설정을 한다.
+## 📚 Dataset
+  ### ✅ Load the dataset
+- 유사 이미지 검색 기반이 되는 데이터셋 선정을 위해 비슷한 주제별 여러 장의 이미지가 포함되어 있는 데이터셋을 선정하였다.
 - 100개의 랜덤 카테고리 별 10장의 사진 총 1000장의 사진을 데이터셋으로 사용하였다.
- 
-### 🔧 Embedding pipeline
-- 지정된 이미지를 인공지능 모델로 학습하기 위해서 Vectorize 작업을 시행한다.
-- Vector화 된 정보를 ResNet 50 모델을 활용하여 Feature Extraction을 진행한다.
-- Preprocessing이 완료된 데이터를 벡터 데이터베이스에 저장한다.
+- 각 이미지는 고유한 UUID 식별자를 갖게 되며, 이 이미지 ID를 이용하여 이미지 식별을 진행한다.
+- 이미지 스토리지인 MinIO에 저장하여 원본 이미지를 보존하도록 한다.
+
+  ### ✅ Decoding
+- 각각의 이미지를 유사 이미지 검색 거리를 구할 수 있도록 숫자로 수치화를 진행한다.
+- Decoding 작업을 진행하여 원본 이미지를 R,G,B에 대한 수치를 0~255의 범위로 표현한다. 각 이미지 당 3개의 layer가 존재하며, 이미지의 한 픽셀은 최소 0에서 최대 255까지의 값을 가지게 된다.
+- 예를 들어, 한 이미지의 동일한 위치에 있는 한 픽셀의 R, G, B 값이 모두 0이라면 검정색, 모두 255라면 흰색이다. 이러한 과정을 통해 이미지의 색깔을 결정한다.
+
+  ### ✅ Resizing
+- 이미지 데이터셋의 이미지들은 모두 이미지의 크기가 다르기 때문에, 이미지를 모두 같은 크기로 맞춰주는 resizing 작업이 필요하다. 
+- 이는 Deep learning 모델인 ResNet 모델에 이미지를 input값으로 사용하기 위해서는 input size 및 형태가 동일해야 되기 때문에 모델을 사용하기 전 전처리 과정을 거친다.
+- 본 과정에서 모든 이미지를 224 x 224의 크기로 맞춰주는 작업을 진행하였고, 이에 따라 input size는 (224,224,4)의 shape으로 통일되었다.
+
+  ### ✅ ResNet50
+- 전처리 과정을 거친 이미지의 feature vector을 추출하기 위해 딥러닝 모델로 ResNet50 모델을 사용하였다. 
+- ResNet50은 50개의 layer로 구성되어 있어 더욱 복잡한 패턴과 특징을 파악할 수 있고, Residual block을 통해 입력의 일부를 layer을 건너뛰고 더 깊은 layer로 이동시켜 layer가 깊어질수록 학습이 오히려 안되는 문제를 해결할 수 있다.
+- 사용한 ResNet50은 이미 ImageNet으로 사전훈련된 가중치를 불러온 모델을 사용하였으며, 추가적인 전이학습 없이도 이미지의 가장 일반적이고 잘 드러낼 수 있는 특징 벡터를 뽑을 수 있었다.
+- 최종 output node는 1024개로, 우리는 이를 이미지의 특징을 담고 있는 1024개의 피처 벡터로 사용하였다.
+
+  ### ✅ Store in MilvusDB
+- milvusdb에 앞서 ResNet을 통해 추출한 이미지의 벡터와 이미지의 id를 함께 저장하였다.
+- milvusdb는 벡터 데이터베이스 만큼, 벡터와 벡터 사이의 거리를 계산할 수 있는 search() 함수 또한 함께 제공하여 추후 벡터 간 거리 계산 시 milvusdb에서 제공하는 이 함수를 사용하여 벡터 간 거리를 계산하였다.
+
 
 ## 🔎 search workflow
 ![제목 없는 다이어그램 drawio](https://github.com/korone00/xsearch/assets/108120508/57394140-56c2-4fb9-9a5e-ff6ed0743e61))
-### ✅Preprocess image
-### ✅Extract image feature vector through ResNet50
-### ✅Caculate similarity between images
+### ✅ Preprocess image
+- 
+### ✅ Extract image feature vector through ResNet50
+### ✅ Caculate similarity between images
 
 
 ###  Search pipeline
 - 사용자가 입력한 사진에 대해 임베딩 작업을 거친다.
 - 벡터 DB에 저장된 데이터를 기반으로 임베딩된 벡터와 유사한 벡터를 [L2](https://github.com/korone00/xsearch/wiki/Technology#l2) 방식으로 검색한다.
+
