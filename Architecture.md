@@ -701,7 +701,13 @@ export class PerformanceMetrics {
 - query image에 대한 feature vector는 milvusdb에 저장되어 있는 데이터셋의 feature vector 간의 거리를 구하는 과정을 통해 유사도 검색을 진행한다.
 - 1 : n 구조로 하나의 query image는 모든 데이터셋의 feature vector와의 거리 계산을 거치게 되며, 특정 숫자로 설정한 수 ( 5 ) 만큼 거리가 가장 가까운 이미지 벡터에 대한 이미지 id를 반환한다.
 - 거리를 구하는 공식은 Euclidean 거리 공식을 사용한다.
-![image](https://github.com/korone00/xsearch/assets/108120508/c2e38d24-326e-456a-8b54-1d39644e8156)
+
+$$||\mathbf{x}||2 = \sqrt{\sum_{i=1}^{n} x_i^2}$$ 이 수식에서 $\mathbf{x}$는 벡터를 나타내며, $||\mathbf{x}||2$는 벡터 $\mathbf{x}$의 L2 norm을 의미한다. 
+
+$$\sqrt{\sum_{i=1}^{n} x_i^2}$$ 부분은 벡터의 각 요소를 제곱한 값의 합에 루트를 취한 결과이다. 따라서 L2 norm은 벡터의 길이를 나타내는 지표로 사용된다.
+
+쉽게 말해 1024차원에 위치한 어떤 이미지 벡터와 또 다른 이미지 벡터 사이의 거리를 L2 norm을 활용해 구하는 것이다. 그리고 거리가 가까울수록 비슷한 위치에 위치한다는 의미이므로 유사한 이미지라고 할 수 있다.
+
 - 각 이미지당 1024차원으로 되어있는 벡터 간의 거리를 위의 공식을 사용하여 계산한다.
 - 계산 결과가 0에 가까울수록 거리가 가깝다고 판단한다.
 
