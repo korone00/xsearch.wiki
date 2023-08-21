@@ -582,44 +582,55 @@ export class PerformanceMetrics {
 
 # Engine 
  ## 📚 Dataset
-  ### ✅ Load the dataset
+
+### ✅ Load the dataset
+
 - 유사 이미지 검색 기반이 되는 데이터셋 선정을 위해 비슷한 주제별 여러 장의 이미지가 포함되어 있는 데이터셋을 선정하였다.
 - 100개의 랜덤 카테고리 별 10장의 사진 총 1000장의 사진을 데이터셋으로 사용하였다.
 - 각 이미지는 고유한 UUID 식별자를 갖게 되며, 이 이미지 ID를 이용하여 이미지 식별을 진행한다.
 - 이미지 스토리지인 MinIO에 저장하여 원본 이미지를 보존하도록 한다.
 
-  ### ✅ Decoding
+### ✅ Decoding
+
 - 각각의 이미지를 유사 이미지 검색 거리를 구할 수 있도록 숫자로 수치화를 진행한다.
 - Decoding 작업을 진행하여 원본 이미지를 R,G,B에 대한 수치를 0~255의 범위로 표현한다. 각 이미지 당 3개의 layer가 존재하며, 이미지의 한 픽셀은 최소 0에서 최대 255까지의 값을 가지게 된다.
 - 예를 들어, 한 이미지의 동일한 위치에 있는 한 픽셀의 R, G, B 값이 모두 0이라면 검정색, 모두 255라면 흰색이다. 이러한 과정을 통해 이미지의 색깔을 결정한다.
 
-  ### ✅ Resizing
+### ✅ Resizing
+
 - 이미지 데이터셋의 이미지들은 모두 이미지의 크기가 다르기 때문에, 이미지를 모두 같은 크기로 맞춰주는 resizing 작업이 필요하다. 
 - 이는 Deep learning 모델인 ResNet 모델에 이미지를 input값으로 사용하기 위해서는 input size 및 형태가 동일해야 되기 때문에 모델을 사용하기 전 전처리 과정을 거친다.
 - 본 과정에서 모든 이미지를 224 x 224의 크기로 맞춰주는 작업을 진행하였고, 이에 따라 input size는 (224,224,4)의 shape으로 통일되었다.
 
-  ### ✅ ResNet50
+### ✅ ResNet50
+
 - 전처리 과정을 거친 이미지의 feature vector을 추출하기 위해 딥러닝 모델로 ResNet50 모델을 사용하였다. 
 - ResNet50은 50개의 layer로 구성되어 있어 더욱 복잡한 패턴과 특징을 파악할 수 있고, Residual block을 통해 입력의 일부를 layer을 건너뛰고 더 깊은 layer로 이동시켜 layer가 깊어질수록 학습이 오히려 안되는 문제를 해결할 수 있다.
 - 사용한 ResNet50은 이미 ImageNet으로 사전훈련된 가중치를 불러온 모델을 사용하였으며, 추가적인 전이학습 없이도 이미지의 가장 일반적이고 잘 드러낼 수 있는 특징 벡터를 뽑을 수 있었다.
 - 최종 output node는 1024개로, 우리는 이를 이미지의 특징을 담고 있는 1024개의 피처 벡터로 사용하였다.
 
-  ### ✅ Store in MilvusDB
+### ✅ Store in MilvusDB
+
 - milvusdb에 앞서 ResNet을 통해 추출한 이미지의 벡터와 이미지의 id를 함께 저장하였다.
 - milvusdb는 벡터 데이터베이스 만큼, 벡터와 벡터 사이의 거리를 계산할 수 있는 search() 함수 또한 함께 제공하여 추후 벡터 간 거리 계산 시 milvusdb에서 제공하는 이 함수를 사용하여 벡터 간 거리를 계산하였다.
 
 
- ## 🔎 search workflow
+
+## 🔎 search workflow
 ![제목 없는 다이어그램 drawio](https://github.com/korone00/xsearch/assets/108120508/57394140-56c2-4fb9-9a5e-ff6ed0743e61)
-  ### ✅ Preprocess image
+  
+### ✅ Preprocess image
+
 - user에게서 query image를 받게 된다면, 우선 이 이미지에 대해 전처리 과정을 진행해야 된다.
 - 앞서 전체 데이터셋에서 진행한 과정과 동일하게 decoding, resizing 과정을 거쳐 ResNet 모델에 input shape과 동일한 image shape을 만든다.
 
-  ### ✅ Extract image feature vector through ResNet50
+### ✅ Extract image feature vector through ResNet50
+
 - ResNet50을 이용하여 이미지의 특징을 담고 있는 이미지 벡터를 추출한다.
 - 각 이미지는 224 x 224 x 3, 150,528 개의 픽셀 값을 가지고 있었지만, 50개의 layer로 구성되어 있는 ResNet50을 거치게 되면 최종 output node 개수인 1024개의 image feature vector를 얻게 된다.
 
-  ### ✅ Caculate similarity between images
+### ✅ Caculate similarity between images
+
 - query image에 대한 feature vector는 milvusdb에 저장되어 있는 데이터셋의 feature vector 간의 거리를 구하는 과정을 통해 유사도 검색을 진행한다.
 - 1 : n 구조로 하나의 query image는 모든 데이터셋의 feature vector와의 거리 계산을 거치게 되며, 특정 숫자로 설정한 수 ( 5 ) 만큼 거리가 가장 가까운 이미지 벡터에 대한 이미지 id를 반환한다.
 - 거리를 구하는 공식은 Euclidean 거리 공식을 사용한다.
