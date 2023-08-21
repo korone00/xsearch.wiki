@@ -99,15 +99,8 @@
     </details>
 
   #### ✅ 로그인
-  - `@UseGuards(LocalAuthGuard)`➡️ login 함수 실행 전, local-strategy로 Id와 Password 유효성 검증
-  - Local Authentication의 구조
-    - `LocalAuthGuard`: `LocalStrategy` 실행
-    - `LocalStrategy`: 생성자에서 `request`에 담긴 id와 password를 `super`의 인자로 받고 `validate`를 실행
-    - `AuthService`: 실제 유효성 검사 로직 구현. Id의 존재여부, Id와 Password의 매칭 여부 검사
-  - `JwtService` 객체로 **JWT 발행**
-    - `JwtModule` 에서 `secret key`의 값과 `expiresIn` 으로 토큰 값 등록
-    - 정보 노출 최소화를 위해 user info 중 id와 role 만을 `payload`에 담음
-    - `JwtService`의 `sign()`는 `payload`의 값을 토대로 accessToken 발행 후 json 형식으로 반환
+  - login 함수 실행 전, `LocalAuthGuard`로 Id와 Password 유효성 검증
+  - 유효성 검사 성공 시, `JwtService` 객체로 Id와 role 정보를 포함한 **JWT 발행**
   - client side에서는 전달받은 JWT를 `local-session`에 저장하여 한번 더 암호화 진행 
      ``` await locals.session.set({ jwt: body.accessToken});```
   - 📑 **code**
