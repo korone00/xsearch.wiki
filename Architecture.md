@@ -15,14 +15,8 @@
 </div>
 </details> 
 
-+ #### 📸 What it looks like
-
-<details>
-<summary>image</summary>
-
 ![image](https://github.com/korone00/xsearch/assets/122510627/5e178425-7a74-4b29-8536-718813d5245f)
 
-</details> 
 
 ### ✅ 로그인
 
@@ -79,15 +73,9 @@ export const actions: Actions = {
 
 </details>
 
-+ #### 📷 What it looks like
-<details>
-<summary>image</summary>
-<div>
 
-![xsearch_login](https://github.com/korone00/xsearch/assets/122510627/56142b50-c1ab-4a3d-a4e0-6a735d683705)
+![login](https://github.com/korone00/xsearch/assets/132381239/2b37742e-1053-464a-8e8a-f3b1eff7ecf2)
 
-</div>
-</details>
 
 # Backend
   ## Auth Logic
