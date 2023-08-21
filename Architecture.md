@@ -76,6 +76,19 @@ export const actions: Actions = {
 
 ![login](https://github.com/korone00/xsearch/assets/132381239/2b37742e-1053-464a-8e8a-f3b1eff7ecf2)
 
+### ✅ 통계
+
+- /statistics 페이지로 웹서비스 주간 방문자수, 사용자 유입 경로, 새로 추가된 데이터수, 가입자수, 사용자 검색기록 등을 나타내었다.
+- 방문자 수: visitors api()를 호출하여 postgresDB에 저장된 방문자수 데이터를 불러와 Area Chart 형식으로 나타내었다.
+- 사용자 유입 경로: 웹사이트로의 사용자 유입경로와 각 경로마다의 유입수를 파이차트와 표형식으로 나타내었다.
+- 가입자 수: signup api()를 호출하여 postgresDB에 저장된 가입자수 데이터를 불러와 Area Chart 형식으로 나타내었다.
+- 사용자 검색기록: MilvusDB에 저장된 JSON파일을 파싱하여 사용자가 검색한 정보와 timestamp값을 표형식으로 나타내었다.
+
+- 💻 code
+
+(화면 사진)
+
+### ✅ 설정
 
 # Backend
   ## Auth Logic
