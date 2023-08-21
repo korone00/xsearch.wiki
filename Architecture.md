@@ -84,7 +84,7 @@ export const actions: Actions = {
 
 + #### 💻 code
 <details>
-<summary> routes/login/+page.server.ts </summary>    
+<summary> routes/(app)/search/+page.server.ts </summary>    
 
 ```javascript
 const logger = new Logger({ name: 'search' });
