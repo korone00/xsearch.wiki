@@ -10,7 +10,7 @@
       > Passport provides a strategy called [passport-local](https://github.com/jaredhanson/passport-local) that implements a **username/password** authentication mechanism
     - `$ npm install --save @nestjs/jwt passport-jwt` <br/><br/>
       > The passport-jwt package is the Passport package that implements the JWT strategy and @types/passport-jwt provides the TypeScript type definitions.
-  - Passport는 인증 과정을 몇 단계로 추상화하고, 개발자가 **customize** 한 strategy를 호출하여 local 및 JWT 인증을 진행<br/>
+  - Passport는 인증 과정을 몇 단계로 추상화하고, 개발자가 **customize** 한 `Strategy`를 호출하여 local, JWT, Role 인증을 진행<br/>
      >  Passport abstracts the authentication process into a few basic steps that you customize based on the strategy you're implementing. As the authenticate middleware for that route is configured to handle an "A" strategy, passport will invoke our implementation of an "A" strategy.
   - **guard** 를 사용하려는 위치에서 `@UseGuards()` 데코레이터로 어떤 strategy를 채택할 것인지 명시
   - 사용하려는 `Module`에 각각의 객체와 PassportModule, JwtModule을 등록하여 **의존성 주입** <br>
@@ -48,7 +48,7 @@
  ### ✅ Type of Authentication
 
 💟 **Local Auth**
-- `@UseGuards(LocalAuthGuard)`➡️ login 함수 실행 전, local-strategy로 Id와 Password 유효성 검증
+- `@UseGuards(LocalAuthGuard)`➡️ `LocalStrategy`로 Id와 Password 유효성 검증
 - Local Authentication의 구조
     - `LocalAuthGuard`: `AuthGuard`의 `canActivate`는 `LocalStrategy`를 호출
       > As the authenticate middleware for that route is configured to handle the local strategy, passport will invoke our implementation of the local strategy.
@@ -59,6 +59,24 @@
     - `JwtModule` 에서 `secret key`의 값과 `expiresIn` 으로 토큰 값 등록
     - 정보 노출 최소화를 위해 user info 중 id와 role 만을 `payload`객체에 포함
     - `JwtService`의 `sign()`은 `payload`의 값을 토대로 accessToken 발행 후 json 형식으로 반환
+
+💟 **Jwt Auth**
+  - Client side에서는 `local-session`에 JWT가 존재할 경우, header 추가 후 request 전송 <br>
+      ```if (token) {requestHeaders.set('Authorization', 'Bearer ' + token);}```
+  - `@UseGuards(JwtAuthGuard)` ➡️ `JwtsStrategy`로 JWT 검증
+  - Jwt Authentication의 구조
+     - `JwtAuthGuard`: `JwtStrategy` 실행
+     - `JwtStrategy`: 상속받은 `PassportStrategy`의 인증 로직 실행 <br> 1. `request`에 담긴 JWT를 추출할 방법으로 `fromAuthHeaderAsBearerToken`을 선택. <br> 2. 배포시 `expiration`은 고려대상이므로 false로 설정 <br> 3. JWT에 담긴 secret key를 검증할 키 값 설정
+     - `validate` 실행 <br>
+        > Passport와 passport-jwt 라이브러리는 JwtStrategy super의 세 단계로 토큰을 추출 및 검증하고, **이미 검증된 payload**를 validate에 전달하기 때문에 별도의 validate 로직을 구현할 필요가 없다
+     - request에 사용자 정보를 담아 반환
+
+💟 **Role Auth**
+  - `@UseGuards(RoleGuard)` ➡️ `RoleGuard`를 통한 권한 인증
+  - Role Authentication의 구조
+     - `JwtAuthGuard` 실행 후 request에 user 정보 보유
+     - `Roles`: `SetMetadata`를 이용한 custom decorator로, metadata내에 `roles` 키가 존재하고 그 값이 데코레이터 내의 값인 경우에만 컨트롤러 실행
+     - `RoleGuard`: `canActivate`실행. `reflector` 메소드는 데코레이터로 저장한 메타데이터 내의 `role` 정보를 가져오고 request로 전달 받은 user의 role 정보와 비교 후 `true` 또는 `false`의 결과를 반환
 
 # Minio Storage(화랑)
 
