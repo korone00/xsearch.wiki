@@ -17,7 +17,7 @@ Navigation Bar / Main Banner
 
 <details>
 <summary>image</summary>
-![](https://github.com/korone00/xsearch/assets/122510627/df16d976-9042-4c51-b39e-bb0c0bbc2e39)
+
 
 </details> 
 
