@@ -84,13 +84,13 @@ export const actions: Actions = {
 - 가입자 수: signup api()를 호출하여 postgresDB에 저장된 가입자수 데이터를 불러와 Area Chart 형식으로 나타내었다.
 - 사용자 검색기록: MilvusDB에 저장된 JSON파일을 파싱하여 사용자가 검색한 정보와 timestamp값을 표형식으로 나타내었다.
 
-- 💻 code
++ #### 💻 code
 
 (화면 사진)
 
 ### ✅ 설정
 
-
++ #### 💻 code
 
 # Backend
   ## Auth Logic
