@@ -10,8 +10,8 @@
       > Passport provides a strategy called [passport-local](https://github.com/jaredhanson/passport-local) that implements a **username/password** authentication mechanism
     - `$ npm install --save @nestjs/jwt passport-jwt` <br/><br/>
       > The passport-jwt package is the Passport package that implements the JWT strategy and @types/passport-jwt provides the TypeScript type definitions.
-  - Passport는 인증 과정을 추상화하고, strategy를 내가 원하는대로 **customize** 하여 인증을 진행<br/>
-     >  It abstracts the authentication process into a few basic steps that you customize based on the strategy you're implementing.
+  - Passport는 인증 과정을 몇 단계로 추상화하고, 개발자가 **customize** 한 strategy를 호출하여 local 및 JWT 인증을 진행<br/>
+     >  Passport abstracts the authentication process into a few basic steps that you customize based on the strategy you're implementing. As the authenticate middleware for that route is configured to handle an "A" strategy, passport will invoke our implementation of an "A" strategy.
   - **guard** 를 사용하려는 위치에서 `@UseGuards()` 데코레이터로 어떤 strategy를 채택할 것인지 명시
   - 사용하려는 `Module`에 각각의 객체와 PassportModule, JwtModule을 등록하여 **의존성 주입** <br>
       <details><summary>auth.module.ts</summary>
