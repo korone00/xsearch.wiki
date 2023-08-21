@@ -102,6 +102,8 @@ export const actions: Actions = {
   ### ✔️ Passport authentication
   - Node JS의 **Passport** 라이브러리를 사용하여 API 호출 시, Passport는 PassportStrategy를 통해 유효성 검증을 진행
   - **`LocalAuthGuard`** 는 로그인 API, **`JwtAuthGuard`** 는 사용자 profile, 사용자 목록, 사용자 정보 수정 API 등, **`RoleAuthGuard`** 는 사용자 탈퇴, 사용자 목록 API에서 사용
+  ### ✔️ flow of Auth API
+  <img src="https://github.com/korone00/xsearch/assets/101866554/d134d6a5-8c37-4450-90a8-2100e4bd1b7e" width=650 height=550>
 
   #### ✅ 회원가입
   - `findOne()` 에 입력받은 ID를 받아 DB내의 사용자 정보를 검색하여 중복 회원 가입 방지
