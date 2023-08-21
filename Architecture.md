@@ -4,6 +4,7 @@
 + "Get started" 버튼 혹은 "Login" 버튼을 클릭 시, '/login' 경로로 이동
 + 개발에 사용된 기술들을 설명, 공식 웹사이트로의 링크를 통해 추가 정보 확인 가능
 + #### 💻 code
+
 <details>
 <summary>routes/+page.svelte</summary>
 <https://github.com/korone00/xsearch/blob/main/frontend/src/routes/%2Bpage.svelte>
