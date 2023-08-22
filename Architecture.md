@@ -79,7 +79,20 @@
 
 ![image](https://github.com/korone00/xsearch/assets/115343409/a79014c8-2654-4308-9c1e-638cfaddf239)
 
+로그인 성공 시 나오는 첫 홈화면이다. /home 경로로 라우팅이 되어있으며 
+Xsearch 웹서비스의 전반적인 개요, 서비스 내의 데이터 개요, 서비스 이용과정, 인공지능 학습 모델 및 파라미터 등의 내용을 담고 있다. 
+
+사이드바 또는 내비게이션 바를 통해 다른 페이지 화면으로 이동할 수 있으며 
+서비스 소개 버튼을 통해 각기 다른 개요 내용을 볼 수 있다. 
+
+인공지능 모델 설명은 논문 링크와 연동되게 하였고 svelte 프레임워크가 가지고 있는 장점을 활용하여 추가된 데이터에 따라 동기적으로 반영되게 한다. 
+
+
 + **📑 code**
+<details>
+	<summary> routes/(app)/home/+page.svelte </summary>  
+<https://github.com/korone00/xsearch/blob/main/frontend/src/routes/(app)/home/%2Bpage.svelte>
+</details>
 
 
 ### ✅ 검색
@@ -130,8 +143,9 @@
 
 	</details>
 
-
 ### ✅ 통계
+
+![image](https://github.com/korone00/xsearch/assets/115343409/a4698c05-507b-4deb-a02b-4ba9240eab97)
 
 - **`/statistics`** 페이지로 라우팅 및 웹 서비스 주간 방문자 수, 사용자 유입 경로, 새로 추가된 데이터 수, 가입자 수, 사용자 검색 기록 등 구현.
 - 방문자 수: postgresDB에 저장된 방문자 수 데이터를 불러와 Area Chart와 표 형식으로 구현.
@@ -144,8 +158,9 @@
 	<details>
 	<summary> routes/(app)/statistics/+page.svelte </summary>    
         <https://github.com/korone00/xsearch/blob/main/frontend/src/routes/(app)/statistics/%2Bpage.svelte>
+</details>
 
-![image](https://github.com/korone00/xsearch/assets/115343409/a4698c05-507b-4deb-a02b-4ba9240eab97)
+
 
 # Backend
 
