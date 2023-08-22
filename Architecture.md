@@ -95,7 +95,7 @@
 
 ### ✅ 검색
 
-![image](https://github.com/korone00/xsearch/assets/115343409/31cb474b-ba57-4da3-a9d2-45a59b1e5b76)
+![image](https://github.com/korone00/xsearch/assets/122510627/aaf03a46-d473-438d-b36b-065daf86403a)
 
 + 클라이언트로부터 전송된 데이터를 `formData` 객체로 변환하여 저장, `formData`를 통해 `file upload` 데이터 활용
 + `post` 함수를 사용하여 `'image/covers'` 엔드포인트에 `formData`와 `locals.session` 데이터를 전달
