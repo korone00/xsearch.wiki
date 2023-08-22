@@ -722,8 +722,7 @@ export class PerformanceMetrics {
 - `rawDataService`에 filedata를 저장한다. 그리고 `getFileUrl`을 통해 file url를 얻는다. 
  ### swagger에서 사진 업로드 확인한 결과
 - 사진 파일의 url을 리턴해준다. 
-
-<p align="center">
+<p>
  <img src = "./readmeimgs/image upload in swagger.png">
 </p>
 
