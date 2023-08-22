@@ -87,7 +87,9 @@
 + **📑 code**
 <details>
 	<summary> routes/(app)/home/+page.svelte </summary>  
+
 <https://github.com/korone00/xsearch/blob/main/frontend/src/routes/(app)/home/%2Bpage.svelte>
+
 </details>
 
 
@@ -154,8 +156,9 @@
 
 	<details>
 	<summary> routes/(app)/statistics/+page.svelte </summary>    
+
         <https://github.com/korone00/xsearch/blob/main/frontend/src/routes/(app)/statistics/%2Bpage.svelte>
-</details>
+        </details>
 
 
 
