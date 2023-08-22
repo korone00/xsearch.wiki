@@ -77,6 +77,8 @@
 
 ### ✅ 홈
 
+![image](https://github.com/korone00/xsearch/assets/115343409/6a122935-aa6b-4dca-a720-76951e04bd0f)
+
 + **📑 code**
 
 
