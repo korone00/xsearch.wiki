@@ -808,10 +808,29 @@ export class PerformanceMetrics {
 - query image에 대한 feature vector는 milvusdb에 저장되어 있는 데이터셋의 feature vector 간의 거리를 구하는 과정을 통해 유사도 검색을 진행한다.
 - 1 : n 구조로 하나의 query image는 모든 데이터셋의 feature vector와의 거리 계산을 거치게 되며, 특정 숫자로 설정한 수 ( 5 ) 만큼 거리가 가장 가까운 이미지 벡터에 대한 이미지 id를 반환한다.
 - 거리를 구하는 공식은 Euclidean 거리 공식을 사용한다.
+#### 1 dimensions
 
-$$||\mathbf{x}||2 = \sqrt{\sum_{i=1}^{n} x_i^2}$$ 이 수식에서 $\mathbf{x}$는 벡터를 나타내며, $||\mathbf{x}||2$는 벡터 $\mathbf{x}$의 L2 norm을 의미한다. 
+직선 상의 두 점 사이의 거리를 구할 수 있다.
 
-$$\sqrt{\sum_{i=1}^{n} x_i^2}$$ 부분은 벡터의 각 요소를 제곱한 값의 합에 루트를 취한 결과이다. 따라서 L2 norm은 벡터의 길이를 나타내는 지표로 사용된다.
+<img src="https://github.com/korone00/xsearch/assets/132381239/0443df22-94ff-4806-949e-f89d5e8e9880"  width="450" height="135"/>   
+
+#### 2 dimensions
+
+2차원 좌표 평면 위의 두 점 사이 거리를 구할 수 있다.
+
+<img src="https://github.com/korone00/xsearch/assets/132381239/c3928fc9-8938-4f5f-b338-d45e4a8d3385"  width="760" height="135"/>   
+
+#### n dimensions
+
+n차원 좌표 공간 속의 두 점 사이의 거리를 구할 수 있다.    
+
+우리는 1024차원의 벡터를 사용하기 때문에 1024차원 공간 속의 두 점 사이의 거리를 통해 유사도를 계산할 수 있다.
+
+<img src="https://github.com/korone00/xsearch/assets/132381239/70e032e7-7bcf-45d7-aaa3-14417d2a3b46"  width="760" height="135"/>   
+
+---
+
+<img src="https://github.com/korone00/xsearch/assets/132381239/33e15123-665a-4110-938a-5608a51e25df"  width="400" height="400"/>
 
 쉽게 말해 1024차원에 위치한 어떤 이미지 벡터와 또 다른 이미지 벡터 사이의 거리를 L2 norm을 활용해 구하는 것이다. 그리고 거리가 가까울수록 비슷한 위치에 위치한다는 의미이므로 유사한 이미지라고 할 수 있다.
 
