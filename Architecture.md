@@ -720,6 +720,10 @@ export class PerformanceMetrics {
 
 - `minioController`에서는 file data를 얻기 위해 파일을 엔진으로 보낸다.
 - `rawDataService`에 filedata를 저장한다. 그리고 `getFileUrl`을 통해 file url를 얻는다. 
+ ### swagger에서 사진 업로드 확인한 결과
+- 사진 파일의 url을 리턴해준다. 
+
+![image]<https://github.com/korone00/xsearch/readmeimgs/image upload in swagger.png>
 
 # Engine 
  ## 📚 Dataset
