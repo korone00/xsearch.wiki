@@ -711,7 +711,7 @@ export class PerformanceMetrics {
 - **axios**를 통해 imageurl를 플라스크로 보낸다.
 - `minioModule`에서는 `configService`로 부터 minio access key, secret key, port, end_point 등을 받아온다.
 - `minioController`에서는 file data를 얻기 위해 파일을 엔진으로 보낸다.
-- `rawDataService`에 filedata를 저장한다. 그리고 `getfileUrl`을 통해 file url를 얻는다. 
+- `rawDataService`에 filedata를 저장한다. 그리고 `getFileUrl`을 통해 file url를 얻는다. 
 
 
 
