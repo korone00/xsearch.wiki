@@ -134,9 +134,6 @@
 
 (화면 사진)
 
-### ✅ 설정
-
-
 # Backend
   ## Auth Logic
   ### ✔️ TypeORM
