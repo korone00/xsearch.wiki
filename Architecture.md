@@ -154,7 +154,7 @@
 
 - **📑 code**
 
-      > <details>
+        > <details>
 	<summary> routes/(app)/stastics/+page.svelte </summary>
 
 	<https://github.com/korone00/xsearch/blob/main/frontend/src/routes/(app)/statistics/%2Bpage.svelte>
