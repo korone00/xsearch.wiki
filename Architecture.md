@@ -139,6 +139,7 @@
 
 # Backend
 
+이해를 위한 backend의 diagram 구성도 입니다.
 <img width="1280" alt="Relational_DB" src="https://github.com/korone00/xsearch/blob/main/readmeimgs/backend.png">
 
   ## Auth Logic
