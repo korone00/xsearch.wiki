@@ -135,7 +135,7 @@
 	<details>
 	<summary> routes/(app)/statistics/+page.svelte </summary>    
 
-![image](https://github.com/korone00/xsearch/assets/115343409/2a672a6f-bbb2-4d14-a8bf-3f9dbe805a90)
+![image](https://github.com/korone00/xsearch/assets/115343409/0935aa8a-12c9-4200-b3d1-9104fbe57836)
 
 # Backend
 
