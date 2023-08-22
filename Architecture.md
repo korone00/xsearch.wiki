@@ -132,7 +132,7 @@
 
 - 📑 **code**
 
-![image](https://github.com/korone00/xsearch/assets/115343409/e3ad17d1-5a88-45a8-8abb-cc10aaa47c75)
+![image](https://github.com/korone00/xsearch/assets/115343409/7cd7eee3-d2df-4e2d-8d7e-9dee06a7d9e9)
 
 # Backend
 
