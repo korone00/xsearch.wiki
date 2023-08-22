@@ -446,7 +446,7 @@
 
 - 📸 **Relational database for xsearch project**
   
-<img width="1280" alt="Relational_DB" src="https://github.com/korone00/xsearch/blob/main/readmeimgs/Relational%20database.png">
+<img width="1280" alt="Relational_DB" src="https://github.com/korone00/xsearch/blob/main/readmeimgs/relationalDB.png">
 
 
 ### 📄 `user.entity.ts`
