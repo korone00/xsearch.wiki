@@ -78,9 +78,6 @@
 ### ✅ 홈
 
 + **📑 code**
-<details>
-	<summary> routes/(app)/search/+page.server.ts </summary> 
-
 
 
 ### ✅ 검색
