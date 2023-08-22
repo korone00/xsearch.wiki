@@ -17,9 +17,9 @@
 ### ✅ 로그인
 ![login](https://github.com/korone00/xsearch/assets/132381239/2b37742e-1053-464a-8e8a-f3b1eff7ecf2)
 
-+ api.post()함수로 인증을 위한 POST 요청,auth/login 엔드포인트로 id와 password를 보내고, 응답 대기
++ `api.post()`함수로 인증을 위한 `POST` 요청,`auth/login` 엔드포인트로 id와 password를 보내고, 응답 대기
 + 로그인 성공 시, 세션 변수에 JWT(액세스 토큰)를 설정, 로그인 사용자를 인증된 상태로 유지
-+ 로그인 후 /home 페이지로 리다이렉트, 사용자를 메인 페이지로 이동
++ 로그인 후 `/home` 페이지로 리다이렉트, 사용자를 메인 페이지로 이동
 
 + **📑 code**
 
@@ -97,8 +97,8 @@
 
 ![image](https://github.com/korone00/xsearch/assets/115343409/31cb474b-ba57-4da3-a9d2-45a59b1e5b76)
 
-+ 클라이언트로부터 전송된 데이터를 formData 객체로 변환하여 저장, formData를 통해 file upload 데이터 활용
-+ post 함수를 사용하여 'image/covers' 엔드포인트에 formData와 `locals.session` 데이터를 전달
++ 클라이언트로부터 전송된 데이터를 `formData` 객체로 변환하여 저장, `formData`를 통해 `file upload` 데이터 활용
++ `post` 함수를 사용하여 `'image/covers'` 엔드포인트에 `formData`와 `locals.session` 데이터를 전달
 + 정상적인 응답 데이터가 있을 경우, 해당 데이터를 `{ urls: imageUrls }` 형태로 클라이언트에게 반환<br>
 
 
