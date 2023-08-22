@@ -120,7 +120,6 @@
 
 	</details>
 
-![image](https://github.com/korone00/xsearch/assets/115343409/0cdd0134-1d43-4340-80b2-bddeae09d8ea)
 
 ### ✅ 통계
 
