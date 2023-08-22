@@ -723,10 +723,7 @@ export class PerformanceMetrics {
  ### swagger에서 사진 업로드 확인한 결과
 - 사진 파일의 url을 리턴해준다. 
 
-[<p>
- <img src = "./readmeimgs/image upload in swagger.png">
-</p>
-](https://github.com/korone00/xsearch/blob/main/readmeimgs/image%20upload%20in%20swagger.png)
+![image](https://github.com/korone00/xsearch/blob/main/readmeimgs/image%20upload%20in%20swagger.png)
 
 # Engine 
  ## 📚 Dataset
