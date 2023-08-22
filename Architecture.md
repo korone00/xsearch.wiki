@@ -120,7 +120,7 @@
 
 	</details>
 
-![image](https://github.com/korone00/xsearch/assets/122510627/cd5f1e14-7c4f-4bc7-9556-0cd63fa7c20a)
+![image](https://github.com/korone00/xsearch/assets/115343409/0cdd0134-1d43-4340-80b2-bddeae09d8ea)
 
 ### ✅ 통계
 
@@ -134,6 +134,7 @@
 
 	<details>
 	<summary> routes/(app)/statistics/+page.svelte </summary>    
+        <https://github.com/korone00/xsearch/blob/main/frontend/src/routes/%2Bpage.svelte>
 
 ![image](https://github.com/korone00/xsearch/assets/115343409/0935aa8a-12c9-4200-b3d1-9104fbe57836)
 
