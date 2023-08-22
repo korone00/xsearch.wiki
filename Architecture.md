@@ -76,7 +76,7 @@
 
 ![image](https://github.com/korone00/xsearch/assets/115343409/a79014c8-2654-4308-9c1e-638cfaddf239)
 
-* 로그인 성공 시 나오는 첫 홈화면이다. /home 경로로 라우팅이 되어있으며 Xsearch 웹서비스의 전반적인 개요, 서비스 내의 데이터 개요, 서비스 이용과정, 인공지능 학습 모델 및 파라미터 등의 내용을 담고 있다. 
+* 로그인 성공 시 나오는 첫 홈화면이다. `/home` 경로로 라우팅이 되어있으며 Xsearch 웹서비스의 전반적인 개요, 서비스 내의 데이터 개요, 서비스 이용 과정, 인공지능 학습 모델 및 파라미터 등의 내용을 담고 있다. 
 
 * 사이드바 또는 내비게이션 바를 통해 다른 페이지 화면으로 이동할 수 있으며 
 * 서비스 소개 버튼을 통해 각기 다른 개요 내용을 볼 수 있다. 
@@ -98,8 +98,8 @@
 ![image](https://github.com/korone00/xsearch/assets/115343409/31cb474b-ba57-4da3-a9d2-45a59b1e5b76)
 
 + 클라이언트로부터 전송된 데이터를 formData 객체로 변환하여 저장, formData를 통해 file upload 데이터 활용
-+ post 함수를 사용하여 'image/covers' 엔드포인트에 formData와 locals.session 데이터를 전달
-+ 정상적인 응답 데이터가 있을 경우, 해당 데이터를 { urls: imageUrls } 형태로 클라이언트에게 반환<br>
++ post 함수를 사용하여 'image/covers' 엔드포인트에 formData와 `locals.session` 데이터를 전달
++ 정상적인 응답 데이터가 있을 경우, 해당 데이터를 `{ urls: imageUrls }` 형태로 클라이언트에게 반환<br>
 
 
 + **📑 code**
