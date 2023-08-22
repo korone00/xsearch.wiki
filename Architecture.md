@@ -135,6 +135,9 @@
 ![image](https://github.com/korone00/xsearch/assets/115343409/e3ad17d1-5a88-45a8-8abb-cc10aaa47c75)
 
 # Backend
+
+<img width="1280" alt="Relational_DB" src="https://github.com/korone00/xsearch/blob/main/readmeimgs/backend.png">
+
   ## Auth Logic
   ### ✔️ TypeORM
   - 객체와 관계형 데이터베이스를 자동으로 연결하는 **TypeORM** 사용
