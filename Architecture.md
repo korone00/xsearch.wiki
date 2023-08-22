@@ -154,10 +154,10 @@
 
 - **📑 code**
 
-	<details>
-	<summary> routes/(app)/search/+page.svelte </summary>
+	> <details>
+	<summary> routes/(app)/stastics/+page.svelte </summary>
 
-	<https://github.com/korone00/xsearch/blob/main/frontend/src/routes/(app)/search/%2Bpage.svelte>
+	<https://github.com/korone00/xsearch/blob/main/frontend/src/routes/(app)/statistics/%2Bpage.svelte>
 
 	</details>
 
