@@ -130,9 +130,12 @@
 - 가입자 수: postgresDB에 저장된 가입자 수 데이터를 불러와 Area Chart 형식으로 구현.
 - 사용자 검색 기록: 백엔드 **`auth module`** 을 통해 로그인한 유저의 정보를 확인 후 DB에 저장된 JSON파일을 파싱하여 사용자가 검색한 정보와 timestamp값을 표 형식으로 구현.
 
-- 📑 **code**
+- **📑 code**
 
-![image](https://github.com/korone00/xsearch/assets/115343409/7cd7eee3-d2df-4e2d-8d7e-9dee06a7d9e9)
+	<details>
+	<summary> routes/(app)/statistics/+page.svelte </summary>    
+
+![image](https://github.com/korone00/xsearch/assets/115343409/2a672a6f-bbb2-4d14-a8bf-3f9dbe805a90)
 
 # Backend
 
