@@ -706,7 +706,15 @@ export class PerformanceMetrics {
 ---
 
 
-  ## 이미지 업로드 (문주)
+### ✅ image upload
+- class MinioService에서 upload할 파일이 올라갈 minio bucket을 가져온다.
+- multer module을 통해 프론트엔드로부터 백엔드로 받아온 파일을 minio querybucket에 저장한다.
+- axios를 통해 imageurl를 플라스크로 보낸다.
+- miniomodule에서는 configService로부터 minio access key, secret key, port, end_point 등을 받아온다.
+- minioController에서는 file data를 얻기위해 파일을 엔진으로 보낸다.
+- rawDataService에 filedata를 저장한다. 그리고 파일 url를 얻는다. 
+
+
 
 # Engine 
  ## 📚 Dataset
