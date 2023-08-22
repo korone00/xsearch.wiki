@@ -132,7 +132,7 @@
 
 - 📑 **code**
 
-(화면 사진)
+![image](https://github.com/korone00/xsearch/assets/115343409/e3ad17d1-5a88-45a8-8abb-cc10aaa47c75)
 
 # Backend
   ## Auth Logic
