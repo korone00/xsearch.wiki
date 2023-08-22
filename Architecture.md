@@ -705,7 +705,7 @@ export class PerformanceMetrics {
 ---
 
 
-## ✔️ image upload
+## ✔️ image upload API
  ### ✅minio.Service.ts
 
 - `MinioService`에서 upload할 파일이 올라갈 minio bucket을 가져온다.
