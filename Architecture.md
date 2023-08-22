@@ -1,19 +1,17 @@
 # Frontend
-
 ### ✅ 랜딩페이지
 + "Get started" 버튼 혹은 "Login" 버튼을 클릭 시, '/login' 경로로 이동
 + 개발에 사용된 기술들을 설명, 공식 웹사이트로의 링크를 통해 추가 정보 확인 가능
++ **📑 code**
 
-+ #### 💻 code
+	<details>
+	<summary>routes/+page.svelte</summary>
+	<div>
 
-<details>
-<summary>routes/+page.svelte</summary>
-<div>
+	<https://github.com/korone00/xsearch/blob/main/frontend/src/routes/%2Bpage.svelte>
 
-<https://github.com/korone00/xsearch/blob/main/frontend/src/routes/%2Bpage.svelte>
-
-</div>
-</details> 
+	</div>
+	</details> 
 
 ![image](https://github.com/korone00/xsearch/assets/122510627/5e178425-7a74-4b29-8536-718813d5245f)
 
@@ -24,54 +22,55 @@
 + 로그인 성공 시, 세션 변수에 JWT(액세스 토큰)를 설정, 로그인 사용자를 인증된 상태로 유지
 + 로그인 후 /home 페이지로 리다이렉트, 사용자를 메인 페이지로 이동
 
-+ #### 💻 code
-<details>
-<summary> routes/(auth)/login/+page.server.ts </summary>    
++ **📑 code**
 
-```javascript
-const logger = new Logger({ name: 'login' });
+	<details>
+	<summary> routes/(auth)/login/+page.server.ts </summary>    
 
-export const load = async ({}) => {
-	logger.debug(`load START`);
-	logger.debug(`load END`);
-};
+	```javascript
+	const logger = new Logger({ name: 'login' });
 
-export const actions: Actions = {
-	login: async ({ request, locals, cookies }) => {
-		const data = await request.formData();
-		logger.debug(`actions login START`);
-		const body = await api.post(
-			'auth/login',
-			{
-				id: data.get('id'),
-				password: data.get('password')
-			},
-			''
-		);
-		logger.debug(body);
-		if (body.status == 403) {
-			const message = body.response.message;
-			logger.debug(message);
-			return fail(body.status, { message, incorrect: true });
+	export const load = async ({}) => {
+		logger.debug(`load START`);
+		logger.debug(`load END`);
+	};
+
+	export const actions: Actions = {
+		login: async ({ request, locals, cookies }) => {
+			const data = await request.formData();
+			logger.debug(`actions login START`);
+			const body = await api.post(
+				'auth/login',
+				{
+					id: data.get('id'),
+					password: data.get('password')
+				},
+				''
+			);
+			logger.debug(body);
+			if (body.status == 403) {
+				const message = body.response.message;
+				logger.debug(message);
+				return fail(body.status, { message, incorrect: true });
+			}
+
+			await locals.session.set({
+				jwt: body.accessToken
+			});
+
+			throw redirect(302, '/home'); // main으로 redirect
 		}
+	}satisfies Actions;
 
-		await locals.session.set({
-			jwt: body.accessToken
-		});
+	```
+	</details>
 
-		throw redirect(302, '/home'); // main으로 redirect
-	}
-}satisfies Actions;
+	<details>
+	<summary>routes/(auth)/login/+page.svelte</summary>
 
-```
-</details>
+	<https://github.com/korone00/xsearch/blob/main/frontend/src/routes/(auth)/login/%2Bpage.svelte>
 
-<details>
-<summary>routes/(auth)/login/+page.svelte</summary>
-
-<https://github.com/korone00/xsearch/blob/main/frontend/src/routes/(auth)/login/%2Bpage.svelte>
-
-</details>
+	</details>
 
 
 ![login](https://github.com/korone00/xsearch/assets/132381239/2b37742e-1053-464a-8e8a-f3b1eff7ecf2)
@@ -81,45 +80,45 @@ export const actions: Actions = {
 + 클라이언트로부터 전송된 데이터를 formData 객체로 변환하여 저장, formData를 통해 file upload 데이터 활용
 + post 함수를 사용하여 'image/covers' 엔드포인트에 formData와 locals.session 데이터를 전달
 + 정상적인 응답 데이터가 있을 경우, 해당 데이터를 { urls: imageUrls } 형태로 클라이언트에게 반환
++ **📑 code**
 
-+ #### 💻 code
-<details>
-<summary> routes/(app)/search/+page.server.ts </summary>    
+	<details>
+	<summary> routes/(app)/search/+page.server.ts </summary>    
 
-```javascript
-const logger = new Logger({ name: 'search' });
+	```javascript
+	const logger = new Logger({ name: 'search' });
 
-export const actions: Actions = {
-	search: async ({ request, locals }) => {
-		console.log('actions post called');
+	export const actions: Actions = {
+		search: async ({ request, locals }) => {
+			console.log('actions post called');
 
-		const formData = await request.formData();
-		const file = formData.get('file') as Blob;
-		console.log('get formdata');
+			const formData = await request.formData();
+			const file = formData.get('file') as Blob;
+			console.log('get formdata');
 
-		const imageUrls = await post('image/covers', formData, locals.session).catch((error: any) => {
-			logger.error('search catch error:', error);
-			return fail(error.statusCode, { error: error.toString() });
-		});
-		console.log('imageUrls:', imageUrls);
-		if (imageUrls.error) {
-			logger.error(`search error:`, imageUrls.message);
-			return fail(400, { error: imageUrls.message });
+			const imageUrls = await post('image/covers', formData, locals.session).catch((error: any) => {
+				logger.error('search catch error:', error);
+				return fail(error.statusCode, { error: error.toString() });
+			});
+			console.log('imageUrls:', imageUrls);
+			if (imageUrls.error) {
+				logger.error(`search error:`, imageUrls.message);
+				return fail(400, { error: imageUrls.message });
+			}
+			return { urls: imageUrls };
 		}
-		return { urls: imageUrls };
-	}
-};
+	};
 
-```
+	```
 
-</details>
+	</details>
 
-<details>
-<summary>routes/(app)/search/+page.svelte</summary>
+	<details>
+	<summary>routes/(app)/search/+page.svelte</summary>
 
-<https://github.com/korone00/xsearch/blob/main/frontend/src/routes/(app)/search/%2Bpage.svelte>
+	<https://github.com/korone00/xsearch/blob/main/frontend/src/routes/(app)/search/%2Bpage.svelte>
 
-</details>
+	</details>
 
 ![image](https://github.com/korone00/xsearch/assets/122510627/cd5f1e14-7c4f-4bc7-9556-0cd63fa7c20a)
 
