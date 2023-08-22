@@ -706,7 +706,7 @@ export class PerformanceMetrics {
 
 
 ## ✔️ image upload API
- ### ✅minio.Service.ts
+ ### ✅minio.service.ts
 
 - `MinioService`에서 upload할 파일이 올라갈 minio bucket을 가져온다.
 - **multer module**을 통해 프론트엔드로 부터 백엔드로 받아온 파일을 minio querybucket에 저장한다.
@@ -716,7 +716,7 @@ export class PerformanceMetrics {
 
 - `minioModule`에서는 `configService`로 부터 minio access key, secret key, port, end_point 등을 받아온다.
 
- ### ✅minio.Service.ts
+ ### ✅minio.controller.ts
 
 - `minioController`에서는 file data를 얻기 위해 파일을 엔진으로 보낸다.
 - `rawDataService`에 filedata를 저장한다. 그리고 `getFileUrl`을 통해 file url를 얻는다. 
