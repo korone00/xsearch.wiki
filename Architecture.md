@@ -75,6 +75,14 @@
 
 ![login](https://github.com/korone00/xsearch/assets/132381239/2b37742e-1053-464a-8e8a-f3b1eff7ecf2)
 
+### ✅ 홈
+
++ **📑 code**
+<details>
+	<summary> routes/(app)/search/+page.server.ts </summary> 
+
+
+
 ### ✅ 검색
 
 + 클라이언트로부터 전송된 데이터를 formData 객체로 변환하여 저장, formData를 통해 file upload 데이터 활용
