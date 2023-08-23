@@ -942,6 +942,42 @@ except Exception as e:
 * 이후, 만약 milvus collection 또한 존재하지 않는다면, collection을 새로 생성하여 내부 폴더에 저장된 이미지를 이용해 벡터로 변환한 후, 저장하는 작업이 진행된다. 이에 대해서는 이후 'milvusHelper.py'에서 자세히 설명할 예정이다.
 
 ### ✅ `minioHelper.py`
+* minio 접속과 관련한 모든 프로세스를 정리한 Minio 클래스 코드이다.
+* 처음 Minio 접속 설정부터 버킷을 세팅하고 이미지 삽입 및 이미지 id를 통한 이미지 반환과 관련된 함수가 포함되어 있다. 
+* 다음은 처음 엔진을 초기화할 내부 폴더에 저장된 이미지들을 minIO 버킷에 저장되는 과정에 관한 코드이다. 성공적으로 이미지를 로드할 때마다, 결과에 관한 object name과 etag를 출력하며, 코드 실행 중 에러가 발생하면 에러 메세지를 출력한다.
+```Python
+    def process_image(self, img_path, minio_id, category):
+        try:
+            meta_data = {"category": category}
+            result = self.client.fput_object(
+                self.bucket_name, minio_id, img_path, metadata=meta_data
+            )
+
+            print(
+                "created {0} object; etag: {1}".format(
+                    result.object_name, result.etag
+                ),
+            )
+
+        except S3Error as err:
+            print(err)
+
+
+```
+* milvus에서 가장 높은 유사도를 갖는 이미지의 id를 받은 후, 그 이미지 id에 대한 url을 반환하는 코드이다. 이 url은 프론트엔드에서 이미지를 띄우는 과정에서 필요하기 때문에 url로 변환하는 과정 또한 minio 클래스 함수로 속해있다.
+```Python3
+    def get_url(self, minio_id): #minio id 이용해서 이미지 찾기 -> url 찾기 -> url로 milvus에서 이미지로 만들어서 디코딩 -> search -> minio id 반환
+        #milvus에 저장되는 id를 minio id로 저장
+        try:
+            data_url = self.client.presigned_get_object(self.bucket_name, minio_id, expires=timedelta(hours=1))
+            
+            return data_url
+                
+        except S3Error as err:
+            print(f"error: {err}")
+```
+
+
 ### ✅ `milvusHelper.py`
 
 
