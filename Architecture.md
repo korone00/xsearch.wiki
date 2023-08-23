@@ -979,6 +979,60 @@ except Exception as e:
 
 
 ### ✅ `milvusHelper.py`
+* milvus db 접속과 관련한 모든 프로세스를 정리한 milvus 클래스 코드이다.
+* 처음 milvus 연결부터 milvus에 지정한 collection이 있는지를 확인 및 세팅하며, 이미지 벡터 정보를 삽입하여 유사도 검색까지 milvus 클래스에 포함되어 있다. 
+* 핵심 함수 중 하나인 insert 함수이다. 이미지를 이미지 벡터로 변환하여 milvus vector database에 저장하는 프로세스에 관한 코드로 이루어져있다. 파이프라인으로 여러 함수가 연속적으로 데이터를 처리한다.
+* 이미지를 self.load_path 함수를 통해 yield 메서드를 사용하여 반복 가능한 데이터셋으로 만든다. 그 후 map 을 통해 이미지를 r,g,b 3개의 layer로 구성되어 있는 데이터로 디코딩을 거친 후, model ResNet50을 이용하여 이미지를 벡터로 임베딩한다.
+* 임베딩한 데이터를 minio id와 함께 milvus db에 저장한다.
+```Python
+ def insert(self, insert_src):
+    #insert image vector to milvusDB
+        p_embed = (
+            pipe.input('src')
+                .flat_map('src', ('img_path','minio_id'), self.load_image_path) #반복 가능한 객체 출력 가능
+                .map('img_path', 'img', ops.image_decode.cv2_rgb()) # cv2('rgb') : local
+                .map('img', 'vec', ops.image_embedding.timm(model_name=self.MODEL_NAME))
+        )
+        
+        p_insert = (
+            p_embed.map(('minio_id','vec'), 'mr', ops.ann_insert.milvus_client(
+                        host=self.MILVUS_HOST,
+                        port=self.MILVUS_PORT,
+                        collection_name=self.collection_name
+                        ))
+            .output('mr')
+        )
+        
+        p_insert(insert_src)
+```
+* search 함수 또한 데이터 임베딩 과정은 insert 함수에서의 임베딩 과정과 동일하다.
+* ann_search.milvus_client 함수를 통해 임베딩한 이미지 벡터를 함수 매개변수로 넣어 최종 유사도 검색 결과를 반환한다.
+* 결과 중 이미지 id에 해당하는 'pred'와 유사도 점수가 나타나있는 'score'를 최종 json 파일로 만들어 response data로 request에 대한 응답을 처리한다.
+```Python
+def search(self, img_path):
+        p_embed = (
+            pipe.input('src')
+                .flat_map('src', 'img_path', self.load_image_path)
+                .map('img_path', 'img', ops.image_decode.cv2_rgb()) # cv2('rgb') : local
+                .map('img', 'vec', ops.image_embedding.timm(model_name=self.MODEL_NAME))
+        )
+        
+        p_search_pre = (
+            p_embed.map('vec', ('search_res'), ops.ann_search.milvus_client(
+                        host=self.MILVUS_HOST, port=self.MILVUS_PORT, limit=self.TOP_K,
+                        collection_name=self.collection_name))
+                    .map('search_res', ('pred'), lambda x: [str(y[0]) for y in x])
+                    .map('search_res', ('score'), lambda x: [str(y[1]) for y in x])
+        )
+        
+        p_search = p_search_pre.output('img_path', 'pred', 'score')
+        
+        dc = p_search(img_path)
+        json_data = dc.get_dict()
+        
+       
+        return json_data
+```
 
 
 
