@@ -841,6 +841,50 @@ n차원 좌표 공간 속의 두 점 사이의 거리를 구할 수 있다.
 
  ## 📄 code architecture
 ### ✅ `main.py`
+* main.py 에서는 엔진을 초기 세팅하고, flask 서버 설정을 통해 백엔드와 통신을 할 수 있도록 한다. 엔진에서 가장 중점으로 실행되는 코드 파일이며, 백엔드에서 요청이 들어올 경우, 그에 맞는 작업을 수행하여 처리한다.
+* 다음 코드는 app이라는 Flask 변수를 생성하고, swagger api를 처리 및 엔드포인트 설정에 관한 코드이다.
+```Python
+app = Flask(__name__)
+api = Api(app, version='1.0', title='XSearch Engine API', description='An API for performing image similarity search with XSearch Engine')
+#endpoint setting
+search = Namespace(name='search', description='Search similar image from milvus DB')
+api.add_namespace(search)
+``` 
+* 엔진으로 요청이 들어오면, request json에 포함된 minIO 아이디의 이미지를 로컬로 저장하여 이미지 유사도 검색을 수행한다.
+```Python
+#search route
+@search.route('', methods=['POST'])
+class Search(Resource):
+    @search.expect(photo_model)
+    def post(self):
+        # Get the JSON data sent by the client
+        data = request.get_json()
+        
+        #get query image path, get collection_name
+        file_name = data.get('filename')
+        img_path = data.get('img_path') 
+        
+        #search
+        result = milvus_client.search(img_path) #json_data    
+        
+        #remove files in results
+        folder_path = './results/*'
+        files = glob(folder_path)
+        for f in files:
+            os.remove(f)
+            
+        # Return the search results as JSON
+        return jsonify(result)
+    
+```
+* .env 파일에 환경 변수로 저장된 flask host 및 port 정보를 불러와 그에 맞게 flask 서버를 작동시킨다.
+``` Python
+if __name__ == '__main__':
+    FLASK_HOST = str(os.getenv('FLASK_HOST'))
+    FLASK_PORT = int(os.getenv('FLASK_PORT'))
+    app.run(host = FLASK_HOST, port = FLASK_PORT , debug=True)
+```
+
 ### ✅ `dataset.py`
 ### ✅ `minioHelper.py`
 ### ✅ `milvusHelper.py`
