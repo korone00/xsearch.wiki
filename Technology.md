@@ -1,9 +1,9 @@
 # CI/CD
 
-● Docker   
+## Docker   
 Docker는 컨테이너 기반의 가상화 플랫폼으로, 애플리케이션과 그에 필요한 환경(종속성, 라이브러리 등)을 모두 포함한 독립된 컨테이너로 소프트웨어를 패키징하는 데 사용된다. 이를 통해 개발, 배포, 실행 과정에서 일관성이 유지되어 원활한 작업이 가능하다.
 
-● GitHub Actions   
+## GitHub Actions   
 GitHub Actions는 GitHub에서 제공하는 CI/CD (Continuous Integration/Continuous Deployment) 및 공동 개발 워크플로우 자동화 도구이다. GitHub Actions를 사용하면 깃허브 저장소에서 소프트웨어 개발 관련 작업의 빌드, 테스트, 배포, 릴리스 등 다양한 과정을 자동화하고 관리할 수 있다.
 
 # Authentication
