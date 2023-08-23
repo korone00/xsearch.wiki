@@ -850,7 +850,8 @@ api = Api(app, version='1.0', title='XSearch Engine API', description='An API fo
 search = Namespace(name='search', description='Search similar image from milvus DB')
 api.add_namespace(search)
 ``` 
-* 엔진으로 요청이 들어오면, request json에 포함된 minIO 아이디의 이미지를 로컬로 저장하여 이미지 유사도 검색을 수행한다.
+* 엔진으로 요청이 들어오면, request json에 포함된 minIO 아이디의 이미지를 내부 폴더에 저장하여 이미지 유사도 검색을 수행한다. 
+* 모든 search 과정이 완료되면, 내부 폴더에 저장된 모든 이미지를 삭제한다.
 ```Python
 #search route
 @search.route('', methods=['POST'])
@@ -886,6 +887,60 @@ if __name__ == '__main__':
 ```
 
 ### ✅ `dataset.py`
+* 엔진을 처음 작동시킬 때, 이후 사용할 데이터를 사전 준비하여 엔진이 정상적으로 작동될 수 있도록 한다.
+* 데이터는 csv에 저장된 이미지 데이터 경로, 카테고리, minio id를 이용하여 저장하였다.
+* minio id는 다음과 같은 방식으로 생성하여 저장하였다. 랜덤으로 생성된 uuid에 숫자로 id가 시작할 경우를 방지하기 위해 'a'를 추가하였으며, '-'를 '_'로 변환하여 관련 에러를 해결하였다.
+```Python
+def create_csv():
+    input_path = os.path.join(folder_name, input_csv)
+    output_path = os.path.join(folder_name, temp_csv)
+    
+    if os.path.exists(output_path):
+        return output_path
+    
+    with open(input_path, 'r') as input_file, open(output_path, 'w', newline='') as output_file:
+        reader = csv.reader(input_file)
+        writer = csv.writer(output_file)
+
+        # 첫 줄(헤더)에 새로운 열 이름 추가
+        headers = next(reader)
+        headers.append('minio_id')
+        
+        writer.writerow(headers)
+
+        # 각 줄에 랜덤 값을 추가
+        for row in reader:
+            minio_id = 'a' + str(uuid.uuid4()).replace('-','_')
+            row.append(minio_id)
+            writer.writerow(row)
+    
+    return output_path
+```
+* 다음은 데이터 파일을 내부 폴더에 저장 후, s3 bucket인 MinIO에 새로 생성한 id와 함께 이미지를 저장하는 코드이다. 지정한 버킷이 존재하지 않을 경우에만 이미지를 minIO에 저장하는 과정이 진행되며, 이미지 경로, 카테고리, id가 함께 저장된다.
+```Python
+#insert imgs to minio
+try:
+    minio_client = MinioHelper()
+    csv_path = os.path.join(abspath , collection_name, "output.csv").replace('\\','/')
+    #if bucket exists, then pass upload
+    if not minio_client.client.bucket_exists(bucket_name):
+        minio_client.set_bucket(bucket_name)
+        for img_path, category, minio_id in get_minio_id(csv_path):
+            minio_client.process_image(img_path=img_path, category=category, minio_id=minio_id)
+            print("image load to min.io successfully!")
+    else:
+        minio_client.set_bucket(bucket_name)
+        print(f"{minio_client.bucket_name} already exists")
+
+    if not minio_client.client.bucket_exists(query_bucket_name):
+        minio_client.set_query_bucket(query_bucket_name)
+        print(f"{minio_client.query_bucket_name} already exists")
+
+except Exception as e:
+        print(f"Error: {e}")
+```
+* 이후, 만약 milvus collection 또한 존재하지 않는다면, collection을 새로 생성하여 내부 폴더에 저장된 이미지를 이용해 벡터로 변환한 후, 저장하는 작업이 진행된다. 이에 대해서는 이후 'milvusHelper.py'에서 자세히 설명할 예정이다.
+
 ### ✅ `minioHelper.py`
 ### ✅ `milvusHelper.py`
 
