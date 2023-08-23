@@ -840,5 +840,10 @@ n차원 좌표 공간 속의 두 점 사이의 거리를 구할 수 있다.
 
 
  ## 📄 code architecture
+### ✅ `main.py`
+### ✅ `dataset.py`
+### ✅ `minioHelper.py`
+### ✅ `milvusHelper.py`
+
 
 
