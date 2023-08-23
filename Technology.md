@@ -1,7 +1,12 @@
-# CI/CD (화랑, 민혁)
+# CI/CD
 
+● Docker   
+Docker는 컨테이너 기반의 가상화 플랫폼으로, 애플리케이션과 그에 필요한 환경(종속성, 라이브러리 등)을 모두 포함한 독립된 컨테이너로 소프트웨어를 패키징하는 데 사용된다. 이를 통해 개발, 배포, 실행 과정에서 일관성이 유지되어 원활한 작업이 가능하다.
 
-# Authentication (지윤)
+● GitHub Actions   
+GitHub Actions는 GitHub에서 제공하는 CI/CD (Continuous Integration/Continuous Deployment) 및 공동 개발 워크플로우 자동화 도구이다. GitHub Actions를 사용하면 깃허브 저장소에서 소프트웨어 개발 관련 작업의 빌드, 테스트, 배포, 릴리스 등 다양한 과정을 자동화하고 관리할 수 있다.
+
+# Authentication
 ## ✔️ Authentication using Passport
   - Node JS의 authentication library인 **Passport** 를 이용하여 인증 로직 구현
   - **`@nestjs/passport`** 모듈로 Nest JS application에서 Passport 라이브러리 사용 가능
@@ -78,7 +83,7 @@
      - `Roles`: `SetMetadata`를 이용한 custom decorator로, metadata내에 `roles` 키가 존재하고 그 값이 데코레이터 내의 값인 경우에만 컨트롤러 실행
      - `RoleGuard`: `canActivate`실행. `reflector` 메소드는 데코레이터로 저장한 메타데이터 내의 `role` 정보를 가져오고 request로 전달 받은 user의 role 정보와 비교 후 `true` 또는 `false`의 결과를 반환
 
-# Minio Storage(화랑)
+# Minio Storage
 ## Minio Storage
 
 NestJS 및 MinIO를 사용하여 이미지를 업로드하고 처리하는 서비스입니다.
@@ -351,10 +356,38 @@ export class MinioModule {}
 이 두 버킷을 분리함으로써, 우리는 이미지 데이터의 저장과 조회를 명확하게 분리할 수 있게 되었습니다. 또한 이미지 데이터를 직접 주고 받는 형식이 아닌 유효시간이 있는 URL을 받음으로서 민감한 데이터의 보안을 강화하고 주고받는 데이터의 크기를 효율적으로 줄일 수 있습니다. 또한 데이터의 조작이나 변경 없이 원본 이미지를 안전하게 보관할 수 있다는 장점을 제공합니다. 또한, 이러한 구조는 시스템의 확장성과 유지 보수성을 높이는 데도 큰 도움을 줍니다.
 
 --- 
-# Image search(소현,민혁)
+# Image search
 
 ## Embedding
+
+이미지 벡터 임베딩(Embedding)은 이미지를 고차원의 원시 데이터(픽셀 값)에서 저차원의 연속 벡터 표현으로 변환하는 과정을 말한다. 이 연속 벡터 표현은 이미지의 특징, 패턴, 및 컨텍스트 정보를 포착하며, 이러한 정보를 기반으로 비슷한 이미지를 찾거나 이미지 분류 작업을 수행하는데 도움을 준다. 
+
+1. 특징 추출: 이미지에서 고수준의 특징을 추출하기 위해, ResNet-50모델을 사용했다. 이를 통해 사용해 이미지의 특징을 인코딩하고 추상화한다.
+
+2. 축소 및 인코딩: 추출된 특징들은 필요한 경우 차원 축소(예: PCA, t-SNE)를 통해 적은 차원의 벡터 표현으로 압축된다. 이런 압축이 적용되면, 모델의 계산 효율성이 향상되고 저장 공간이 절약된다.
+
+3. 벡터 생성: 마지막으로, 이미지의 특징을 나타내는 저차원 벡터가 생성된다. 이 벡터는 Milvus DB에 저장이 되고, 새로운 이미지 임베딩 벡터가 들어왔을 때 벡터 간의 거리를 계산해 가장 가까운 이미지를 찾을 수 있도록 한다.
+
 ## ResNet 50
+
+ResNet-50은 Residual Network를 의미하며, 이는 딥러닝 알고리즘에서 깊고 매우 정확한 이미지 인식을 위한 컨볼루션 신경망(CNN) 구조 중 하나이다. ResNet-50은 50개의 레이어를 가진 ResNet 구조이다. 특징은 다음과 같다.
+
+1. 잔여 학습(Residual Learning): ResNet은 잔여 학습이라는 개념을 사용하여 역전파(Backpropagation) 시 기울기의 소실 문제를 완화한다. 신경망의 Residual Block에서, 입력 피처가 출력에 바로 추가되어 더 나은 학습을 가능하게 한다.
+
+2. 높은 성능: ResNet-50은 ImageNet 등의 대규모 이미지 인식 벤치마크에서 높은 성능을 보여주어 딥러닝 커뮤니티에서 널리 사용되고 있다. 여러 인공 지능 및 종단간 학습(Task-specific) 애플리케이션에서 높은 정확도를 제공한다.
+
+3. 전이 학습(Transfer Learning) 적용: ResNet-50는 ImageNet과 같은 대규모 데이터셋에서 훈련된 가중치(weights)를 전이 학습(Transfer Learning)을 통해 다른 이미지 분류 작업에 활용할 수 있다. 이를 통해 작은 데이터셋이 있는 작업에서도 높은 성능을 보이며, 기존 CNN보다 학습 시간이 단축시킬 수 있다.
+
 ## L2
 
-# Statistic(가은)
+L2는 보통 유클리디안 거리(Euclidean Distance) 또는 L2 Distance라고 불리우며, 두 점 사이의 거리를 계산할 때 사용하는 가장 일반적인 방법이다.
+L2 거리의 계산 방법은 두 점 사이의 각각의 차원에서 좌표의 차이를 구한 다음, 그 차이의 제곱을 합한 후 마지막으로 제곱근을 취하는 것이다. 이를 수식으로 나타내면 다음과 같다.
+
+![image](https://github.com/korone00/xsearch/assets/132381239/0ef05efc-8871-4d6d-ab31-e253cfd9b65b)
+![image](https://github.com/korone00/xsearch/assets/132381239/1e72d9ae-ebb3-4c37-84df-9f591704c6d6)
+
+이 식에서 p, q는 각각 n차원 벡터이다.
+이미지 벡터 임베딩에서, L2 거리를 사용하여 이미지간의 유사성을 평가하고 검색할 수 있다. 이를 활용해 사용자가 입력한 사진과 유사한 사진을 검색하고 결과값을 반환할 수 있다.
+
+
+# Statistic
