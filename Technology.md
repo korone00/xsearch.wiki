@@ -380,8 +380,8 @@ ResNet-50은 Residual Network를 의미하며, 이는 딥러닝 알고리즘에�
 
 ## L2
 
-L2는 보통 유클리디안 거리(Euclidean Distance) 또는 L2 Distance라고 불리우며, 두 점 사이의 거리를 계산할 때 사용하는 가장 일반적인 방법이다.
-L2 거리의 계산 방법은 두 점 사이의 각각의 차원에서 좌표의 차이를 구한 다음, 그 차이의 제곱을 합한 후 마지막으로 제곱근을 취하는 것이다. 이를 수식으로 나타내면 다음과 같다.
+`L2`는 보통 유클리디안 거리(Euclidean Distance) 또는 `L2 Distance`라고 불리우며, 두 점 사이의 거리를 계산할 때 사용하는 가장 일반적인 방법이다.
+`L2` 거리의 계산 방법은 두 점 사이의 각각의 차원에서 좌표의 차이를 구한 다음, 그 차이의 제곱을 합한 후 마지막으로 제곱근을 취하는 것이다. 이를 수식으로 나타내면 다음과 같다.
 
 ![image](https://github.com/korone00/xsearch/assets/132381239/0ef05efc-8871-4d6d-ab31-e253cfd9b65b)
 ![image](https://github.com/korone00/xsearch/assets/132381239/1e72d9ae-ebb3-4c37-84df-9f591704c6d6)
@@ -391,11 +391,11 @@ L2 거리의 계산 방법은 두 점 사이의 각각의 차원에서 좌표의
 
 # MilvusDB
 ## 소개
-MilvusDB는 오픈소스 벡터 데이터 관리 플랫폼으로, 벡터 검색 엔진으로 설계되어 대량의 벡터 데이터를 효율적으로 저장, 검색, 및 관리할 수 있다. 데이터 유형 중 벡터 데이터만을 중점으로 다루는 데이터베이스로 벡터의 특징을 활용한 다양한 기능들을 제공한다. 벡터 데이터는 특정 id와 함께 저장되며 id는 저장할 시 특정 값으로 지정할 수 있다. MilvusDB는 엔진의 핵심 기능인 유사 이미지 찾기를 구현하는 데에 가장 중심이 되는 오픈소스이다.
+`MilvusDB`는 오픈소스 벡터 데이터 관리 플랫폼으로, 벡터 검색 엔진으로 설계되어 대량의 벡터 데이터를 효율적으로 저장, 검색, 및 관리할 수 있다. 데이터 유형 중 벡터 데이터만을 중점으로 다루는 데이터베이스로 벡터의 특징을 활용한 다양한 기능들을 제공한다. 벡터 데이터는 특정 id와 함께 저장되며 id는 저장할 시 특정 값으로 지정할 수 있다. `MilvusDB`는 엔진의 핵심 기능인 유사 이미지 찾기를 구현하는 데에 가장 중심이 되는 오픈소스이다.
  
 ## 특징
 milvusDB의 특징은 다음과 같다.
-* 확장성: Milvus는 수십 억 개의 벡터를 쉽게 저장하고 검색할 수 있도록 설계되었으며, 속도 또한 매우 빠른 축에 속한다.
+* 확장성: `Milvus`는 수십 억 개의 벡터를 쉽게 저장하고 검색할 수 있도록 설계되었으며, 속도 또한 매우 빠른 축에 속한다.
 * 유연한 검색: 다양한 거리 척도(예: 유클리디안 거리, 코사인 유사도 등)를 지원하여 사용자의 요구에 맞게 벡터 검색을 쉽게 조정 가능하다.
 * 실시간 검색 지원: 새로운 벡터 데이터를 동적으로 추가하면서 동시에 빠르게 검색할 수 있다.
 * 플러그인 아키텍처: 다양한 벡터 인덱싱 알고리즘을 통해 최적의 성능 및 저장 효율을 달성 가능하다.
@@ -403,14 +403,32 @@ milvusDB의 특징은 다음과 같다.
 
 ## 사용 기능
 * towhee 라이브러리 
-- 딥러닝 및 데이터 처리 파이프라인을 쉽게 구축하고 실행할 수 있는 오픈 소스 프레임워크이다.
-- Towhee는 사용자가 복잡한 연산 및 데이터 처리 작업을 추상화된 컴포넌트와 함께 손쉽게 구성할 수 있도록 설계되었다.
-- towhee 라이브러리를 이용하여 이미지 디코딩 및 벡터 임베딩 작업을 좀 더 편하고 빠르게 구축할 수 있다.
+> * 딥러닝 및 데이터 처리 파이프라인을 쉽게 구축하고 실행할 수 있는 오픈 소스 프레임워크이다.
+> * `Towhee`는 사용자가 복잡한 연산 및 데이터 처리 작업을 추상화된 컴포넌트와 함께 손쉽게 구성할 수 있도록 설계되었다.
+> * `towhee` 라이브러리를 이용하여 이미지 디코딩 및 벡터 임베딩 작업을 좀 더 편하고 빠르게 구축할 수 있다.
+
+* create Collection
+> * milvusdb에 Collection을 생성하는 코드는 다음과 같으며, field를 정의해서 collection을 생성하는 구조로 되어있다.
+> * field는 총 2개를 사용했으며, 각각은 FieldSchema() 메서드를 사용하여 정의하였다. 하나는 벡터의 id에 해당하는 minio_id이며, 다른 하나는 임베딩한 벡터를 저장한 field를 의미한다. 여기서 `dim`은 벡터의 차원을 말하며, 여기서는 1024차원으로 정의하여 벡터를 저장하였다.
+> * 생성한 fields를 이용하여 collection schema를 만든 후, 다시 이 schema를 이용하여 새로운 collection을 생성한다.
+```Python
+ fields = [
+            FieldSchema(name='minio_id', dtype=DataType.VARCHAR, description='minio id to image', max_length = 800,
+                        is_primary=True, auto_id=False),
+            FieldSchema(name='embedding', dtype=DataType.FLOAT_VECTOR, description='image embedding vectors', dim=self.VECTOR_DIMENSION)
+        ]
+        
+            schema = CollectionSchema(fields=fields, description='image search')
+            self.collection = Collection(name=collection_name, schema=schema)    
+```
 
 * `ops.ann_insert.milvus_client`(host=self.MILVUS_HOST, port=self.MILVUS_PORT, collection_name=self.collection_name)
+> * `towhee` 라이브러리 기능인 디코딩, `Resnet50`을 이용한 벡터 임베딩 작업을 거친 후에 파이프라인에 milvusdb에 벡터데이터를 삽입하는 함수이다.
+> * `milvus`에 지정된 `host`와 `port`를 함수 매개변수로 전달해야 하며, `collection_nam`e은 벡터 데이터를 저장할 collection 이름에 해당한다.
 
 * `ops.ann_search.milvus_client`(host=self.MILVUS_HOST, port=self.MILVUS_PORT, collection_name=self.collection_name)
-## 사용 방법
-
+> * `search` 함수는 insert 함수와 마찬가지로 milvus의 `host`와 `port` 및 `collection_name`을 설정 후, 특정 query image vector를 input으로 넣어주며 작동된다.
+> * `search` 함수를 거친 후, 그에 대한 `return` 값으로는 `pred`와 `score`가 포함된 딕셔너리가 반환된다.
+> * 그 중에서 `pred`는 이전에 설정한 `TOP_K`의 수에 따라 찾은 유사도 점수가 높은 벡터의 id가 해당하며, `score`은 유사도를 계산한 거리에 해당한다. 
 
 # Statistics
