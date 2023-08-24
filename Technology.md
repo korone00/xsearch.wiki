@@ -424,7 +424,7 @@ milvusDB의 특징은 다음과 같다.
 
 * `ops.ann_insert.milvus_client`(host=self.MILVUS_HOST, port=self.MILVUS_PORT, collection_name=self.collection_name)
 > * `towhee` 라이브러리 기능인 디코딩, `Resnet50`을 이용한 벡터 임베딩 작업을 거친 후에 파이프라인에 milvusdb에 벡터데이터를 삽입하는 함수이다.
-> * `milvus`에 지정된 `host`와 `port`를 함수 매개변수로 전달해야 하며, `collection_nam`e은 벡터 데이터를 저장할 collection 이름에 해당한다.
+> * `milvus`에 지정된 `host`와 `port`를 함수 매개변수로 전달해야 하며, `collection_name`은 벡터 데이터를 저장할 collection 이름에 해당한다.
 
 * `ops.ann_search.milvus_client`(host=self.MILVUS_HOST, port=self.MILVUS_PORT, collection_name=self.collection_name)
 > * `search` 함수는 insert 함수와 마찬가지로 milvus의 `host`와 `port` 및 `collection_name`을 설정 후, 특정 query image vector를 input으로 넣어주며 작동된다.
