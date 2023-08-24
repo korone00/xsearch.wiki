@@ -402,8 +402,13 @@ milvusDB의 특징은 다음과 같다.
 * 다양한 응용 분야: 이미지 및 비디오 인식, 음성 검색, 텍스트 검색, 추천 시스템 등과 같은 다양한 응용 분야에서 벡터 검색 및 분석 요구사항을 지원한다.
 
 ## 사용 기능
-* towhee 라이브러리
+* towhee 라이브러리 
+- 딥러닝 및 데이터 처리 파이프라인을 쉽게 구축하고 실행할 수 있는 오픈 소스 프레임워크이다.
+- Towhee는 사용자가 복잡한 연산 및 데이터 처리 작업을 추상화된 컴포넌트와 함께 손쉽게 구성할 수 있도록 설계되었다.
+- towhee 라이브러리를 이용하여 이미지 디코딩 및 벡터 임베딩 작업을 좀 더 편하고 빠르게 구축할 수 있다.
+
 * `ops.ann_insert.milvus_client`(host=self.MILVUS_HOST, port=self.MILVUS_PORT, collection_name=self.collection_name)
+
 * `ops.ann_search.milvus_client`(host=self.MILVUS_HOST, port=self.MILVUS_PORT, collection_name=self.collection_name)
 ## 사용 방법
 
