@@ -368,15 +368,15 @@ export class MinioModule {}
 
 3. 벡터 생성: 마지막으로, 이미지의 특징을 나타내는 저차원 벡터가 생성된다. 이 벡터는 Milvus DB에 저장이 되고, 새로운 이미지 임베딩 벡터가 들어왔을 때 벡터 간의 거리를 계산해 가장 가까운 이미지를 찾을 수 있도록 한다.
 
-## ResNet 50
-
+## ResNet50
+![resnet architecture](https://github.com/korone00/xsearch/assets/108120508/c7fd4381-0b5d-43da-8fe7-c6c606ab074f)
 ResNet-50은 Residual Network를 의미하며, 이는 딥러닝 알고리즘에서 깊고 매우 정확한 이미지 인식을 위한 컨볼루션 신경망(CNN) 구조 중 하나이다. ResNet-50은 50개의 레이어를 가진 ResNet 구조이다. 특징은 다음과 같다.
+![bottleneck](https://github.com/korone00/xsearch/assets/108120508/976390ee-8b78-420b-ab73-02d714e763e0)
+* 잔여 학습(Residual Learning): ResNet은 잔여 학습이라는 개념을 사용하여 역전파(Backpropagation) 시 기울기의 소실 문제를 완화한다. 신경망의 Residual Block에서는 layer를 통과한 값에 기존 Input값을 더해주며 최종 output 값을 정하게 된다. 이는 계속해서 output값이 layer 통과 문제로 인해 오히려 부정확한 값이 나올 수 있다는 점을 방지하며, layer를 많이 쌓아도 성능이 좋게 나오게끔 도와준다. resnet architecture에서 볼 수 있듯이, 일반 convolution layer와 Residual block이 번갈아 나오며, convolution layer에서는 layer를 통과한 output값을 그대로 사용하지만, id block에서는 output값에 이전 input값을 더하는 과정이 추가된다.
 
-1. 잔여 학습(Residual Learning): ResNet은 잔여 학습이라는 개념을 사용하여 역전파(Backpropagation) 시 기울기의 소실 문제를 완화한다. 신경망의 Residual Block에서, 입력 피처가 출력에 바로 추가되어 더 나은 학습을 가능하게 한다.
+* 높은 성능: ResNet-50은 ImageNet 등의 대규모 이미지 인식 벤치마크에서 높은 성능을 보여주어 딥러닝 커뮤니티에서 널리 사용되고 있다. 여러 인공 지능 및 종단간 학습(Task-specific) 애플리케이션에서 높은 정확도를 제공한다.
 
-2. 높은 성능: ResNet-50은 ImageNet 등의 대규모 이미지 인식 벤치마크에서 높은 성능을 보여주어 딥러닝 커뮤니티에서 널리 사용되고 있다. 여러 인공 지능 및 종단간 학습(Task-specific) 애플리케이션에서 높은 정확도를 제공한다.
-
-3. 전이 학습(Transfer Learning) 적용: ResNet-50는 ImageNet과 같은 대규모 데이터셋에서 훈련된 가중치(weights)를 전이 학습(Transfer Learning)을 통해 다른 이미지 분류 작업에 활용할 수 있다. 이를 통해 작은 데이터셋이 있는 작업에서도 높은 성능을 보이며, 기존 CNN보다 학습 시간이 단축시킬 수 있다.
+* 전이 학습(Transfer Learning) 적용: ResNet-50는 ImageNet과 같은 대규모 데이터셋에서 훈련된 가중치(weights)를 전이 학습(Transfer Learning)을 통해 다른 이미지 분류 작업에 활용할 수 있다. 이를 통해 작은 데이터셋이 있는 작업에서도 높은 성능을 보이며, 기존 일반 학습보다 학습 시간이 단축시킬 수 있다. ImageNet을 통해 학습시킨 가중치는 일반적인 사진들의 특징을 매우 잘 나타내는 값들로 설정이 되었으며, 이는 일반적인 이미지 및 제조 산업 제품 이미지의 일반적인 특징을 잘 나타낼 수 있는 벡터를 추출할 수 있도록 한다.
 
 ## L2
 
