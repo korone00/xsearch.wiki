@@ -401,8 +401,10 @@ milvusDB의 특징은 다음과 같다.
 * 플러그인 아키텍처: 다양한 벡터 인덱싱 알고리즘을 통해 최적의 성능 및 저장 효율을 달성 가능하다.
 * 다양한 응용 분야: 이미지 및 비디오 인식, 음성 검색, 텍스트 검색, 추천 시스템 등과 같은 다양한 응용 분야에서 벡터 검색 및 분석 요구사항을 지원한다.
 
-## 기능
-
+## 사용 기능
+* towhee 라이브러리
+* `ops.ann_insert.milvus_client`(host=self.MILVUS_HOST, port=self.MILVUS_PORT, collection_name=self.collection_name)
+* `ops.ann_search.milvus_client`(host=self.MILVUS_HOST, port=self.MILVUS_PORT, collection_name=self.collection_name)
 ## 사용 방법
 
 
